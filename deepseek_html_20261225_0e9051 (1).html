@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bvpn.Net — Новый год</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-deep: #050816;
+            --glass-border: rgba(255, 255, 255, 0.16);
+            --glass-border-strong: rgba(255, 255, 255, 0.34);
+            --glass-highlight: rgba(255, 255, 255, 0.3);
+            --glass-shadow: rgba(0, 0, 0, 0.55);
+            --text-main: #f4f6ff;
+            --text-dim: rgba(244, 246, 255, 0.58);
+            --radius-lg: 28px;
+            --radius-sm: 12px;
+        }
+
+        html { height: 100%; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg-deep);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px;
+            color: var(--text-main);
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ---------- Фон (фиксированный, не мешает скроллу) ---------- */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(ellipse 60% 50% at 15% 15%, rgba(125, 211, 252, 0.22), transparent 65%),
+                radial-gradient(ellipse 55% 50% at 85% 10%, rgba(196, 181, 253, 0.22), transparent 65%),
+                radial-gradient(ellipse 60% 55% at 80% 90%, rgba(240, 171, 252, 0.2), transparent 65%),
+                radial-gradient(ellipse 50% 45% at 15% 90%, rgba(56, 189, 248, 0.16), transparent 65%),
+                var(--bg-deep);
+        }
+
+        .bg-hue {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: inherit;
+            opacity: 0;
+            animation: huePulse 22s ease-in-out infinite alternate;
+        }
+
+        @keyframes huePulse {
+            0%   { opacity: 0; }
+            100% { opacity: 0.25; }
+        }
+
+        .bg-noise {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 3px 3px;
+            opacity: 0.35;
+        }
+
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ---------- Экран загрузки ---------- */
+        .loader-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(5, 8, 22, 0.88);
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.6s ease;
+            will-change: opacity;
+        }
+
+        .loader-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-logo {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 20px;
+            color: #a5f3fc;
+            filter: drop-shadow(0 0 20px rgba(165, 243, 252, 0.55));
+            animation: loaderSpin 2.4s linear infinite;
+            will-change: transform;
+        }
+
+        @keyframes loaderSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            background: linear-gradient(120deg, #e0f2fe, #c4b5fd, #f5d0fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .loader-bar {
+            width: 180px;
+            height: 4px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .loader-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #7dd3fc, #c4b5fd, #f0abfc);
+            box-shadow: 0 0 10px rgba(125, 211, 252, 0.55);
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        .loader-bar-fill::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+            animation: barShine 1.4s ease-in-out infinite;
+        }
+
+        @keyframes barShine {
+            0%   { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .loader-percent {
+            margin-top: 10px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ---------- Контейнер (листается вместе со страницей) ---------- */
+        .container {
+            text-align: center;
+            max-width: 560px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            margin: auto;
+            padding: 10px 0 32px;
+        }
+
+        .container.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .container.revealed .reveal-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container.revealed .reveal-item:nth-child(1) { transition-delay: 0.04s; }
+        .container.revealed .reveal-item:nth-child(2) { transition-delay: 0.1s; }
+        .container.revealed .reveal-item:nth-child(3) { transition-delay: 0.16s; }
+        .container.revealed .reveal-item:nth-child(4) { transition-delay: 0.22s; }
+        .container.revealed .reveal-item:nth-child(5) { transition-delay: 0.28s; }
+        .container.revealed .reveal-item:nth-child(6) { transition-delay: 0.34s; }
+
+        /* ---------- Иконка ---------- */
+        .app-icon-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+            position: relative;
+        }
+
+        .app-icon {
+            width: 148px;
+            height: 148px;
+            border-radius: 34px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow:
+                0 18px 50px rgba(0, 0, 0, 0.55),
+                0 0 40px rgba(125, 211, 252, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            background:
+                radial-gradient(ellipse 80% 70% at 50% 35%, rgba(45, 68, 110, 0.95), rgba(10, 14, 28, 0.98) 70%);
+            animation: iconFloat 6s ease-in-out infinite;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+            flex-shrink: 0;
+        }
+
+        .app-icon:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.6),
+                0 0 50px rgba(125, 211, 252, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.32);
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-6px); }
+        }
+
+        .app-icon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .app-icon::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(150deg, rgba(255,255,255,0.18), transparent 45%, rgba(255,255,255,0.05));
+            pointer-events: none;
+        }
+
+        /* Скелетон */
+        .skeleton-card {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: var(--radius-lg);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow: hidden;
+            opacity: 1;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .skeleton-card.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .skeleton-line {
+            height: 14px;
+            border-radius: 6px;
+            background: linear-gradient(90deg,
+                rgba(255,255,255,0.06) 25%,
+                rgba(255,255,255,0.14) 50%,
+                rgba(255,255,255,0.06) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.6s ease-in-out infinite;
+        }
+
+        .skeleton-line.short { width: 42%; height: 10px; }
+        .skeleton-line.input { height: 46px; border-radius: 12px; width: 100%; }
+        .skeleton-line.btn { height: 48px; border-radius: 12px; width: 62%; align-self: flex-end; }
+
+        @keyframes shimmer {
+            0%   { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Гирлянда */
+        .garland {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 8px;
+            height: 16px;
+        }
+
+        .garland span {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            animation: lightPulse 1.8s ease-in-out infinite;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .garland span:nth-child(1) { background: #fca5a5; color: #fca5a5; animation-delay: 0s; }
+        .garland span:nth-child(2) { background: #fde68a; color: #fde68a; animation-delay: 0.25s; }
+        .garland span:nth-child(3) { background: #86efac; color: #86efac; animation-delay: 0.5s; }
+        .garland span:nth-child(4) { background: #7dd3fc; color: #7dd3fc; animation-delay: 0.75s; }
+        .garland span:nth-child(5) { background: #f0abfc; color: #f0abfc; animation-delay: 1s; }
+        .garland span:nth-child(6) { background: #fca5a5; color: #fca5a5; animation-delay: 1.25s; }
+        .garland span:nth-child(7) { background: #fde68a; color: #fde68a; animation-delay: 1.5s; }
+
+        @keyframes lightPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%      { opacity: 0.35; transform: scale(0.8); }
+        }
+
+        .title {
+            font-size: clamp(3rem, 12vw, 4.8rem);
+            font-weight: 800;
+            letter-spacing: 8px;
+            text-align: center;
+            background: linear-gradient(120deg, #e0f2fe 0%, #a5f3fc 25%, #c4b5fd 50%, #f5d0fe 75%, #fde68a 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(165, 243, 252, 0.5));
+            animation: titleShimmer 8s linear infinite;
+            line-height: 1.05;
+        }
+
+        @keyframes titleShimmer {
+            0%   { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        .subtitle {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            text-align: center;
+            margin-bottom: 26px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .subtitle::before,
+        .subtitle::after {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+        }
+
+        /* ---------- Карточки ---------- */
+        .cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .card-wrap { position: relative; }
+
+        .glass-card {
+            position: relative;
+            background: linear-gradient(
+                135deg,
+                rgba(190, 230, 255, 0.11) 0%,
+                rgba(255, 255, 255, 0.05) 40%,
+                rgba(220, 200, 255, 0.09) 100%
+            );
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: left;
+            backdrop-filter: blur(24px) saturate(165%);
+            -webkit-backdrop-filter: blur(24px) saturate(165%);
+            box-shadow:
+                0 10px 40px var(--glass-shadow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s ease,
+                        border-color 0.35s ease;
+        }
+
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+        }
+
+        .glass-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(ellipse 80% 60% at 20% 0%, rgba(190, 230, 255, 0.16), transparent 60%);
+            pointer-events: none;
+        }
+
+        .glass-card .shine {
+            position: absolute;
+            top: -50%;
+            left: 0;
+            width: 60%;
+            height: 200%;
+            background: linear-gradient(
+                105deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.12) 45%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.12) 55%,
+                transparent 70%
+            );
+            transform: translateX(-120%) rotate(8deg);
+            pointer-events: none;
+            animation: shineMove 9s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes shineMove {
+            0%, 60%   { transform: translateX(-120%) rotate(8deg); }
+            85%, 100% { transform: translateX(260%) rotate(8deg); }
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--glass-border-strong);
+            box-shadow:
+                0 16px 52px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                0 0 40px rgba(125, 211, 252, 0.12);
+        }
+
+        .glass-card.pizduk-card {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 200, 220, 0.1) 0%,
+                rgba(255, 255, 255, 0.05) 40%,
+                rgba(255, 190, 210, 0.09) 100%
+            );
+        }
+
+        .glass-card.pizduk-card .ch-label .dot {
+            background: linear-gradient(135deg, #fda4af, #fb7185);
+            box-shadow: 0 0 10px #fda4af;
+        }
+
+        .glass-card.warp-card {
+            background: linear-gradient(
+                135deg,
+                rgba(160, 255, 190, 0.1) 0%,
+                rgba(255, 255, 255, 0.05) 40%,
+                rgba(134, 239, 172, 0.08) 100%
+            );
+        }
+
+        .glass-card.warp-card .ch-label .dot {
+            background: linear-gradient(135deg, #86efac, #22c55e);
+            box-shadow: 0 0 10px #86efac;
+        }
+
+        .glass-card.warp-card .ch-link-text {
+            color: rgba(190, 255, 210, 0.85);
+        }
+
+        .glass-card.warp-card .copy-btn {
+            background: linear-gradient(135deg, rgba(134, 239, 172, 0.92) 0%, rgba(74, 222, 128, 0.92) 55%, rgba(34, 197, 94, 0.92) 100%);
+            box-shadow:
+                0 6px 20px rgba(34, 197, 94, 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.48);
+        }
+
+        .glass-card.warp-card .copy-btn:hover {
+            box-shadow:
+                0 10px 30px rgba(34, 197, 94, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.58);
+        }
+
+        .ch-label {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            margin-bottom: 14px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            position: relative;
+            z-index: 2;
+            font-weight: 600;
+        }
+
+        .ch-label .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fde68a, #fbbf24);
+            box-shadow: 0 0 10px #fde68a;
+            animation: dotPulse 2.4s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%      { opacity: 0.55; transform: scale(0.82); }
+        }
+
+        .ch-link-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ch-link-text {
+            flex: 1;
+            font-size: 0.85rem;
+            word-break: break-all;
+            line-height: 1.45;
+            background: rgba(0, 0, 0, 0.34);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+            min-width: 0;
+            user-select: all;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55);
+            letter-spacing: 3px;
+            color: rgba(186, 230, 253, 0.78);
+            height: 48px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .pizduk-card .ch-link-text {
+            color: rgba(255, 205, 215, 0.82);
+        }
+
+        .copy-btn {
+            position: relative;
+            background: linear-gradient(135deg, rgba(125, 211, 252, 0.92) 0%, rgba(196, 181, 253, 0.92) 55%, rgba(240, 171, 252, 0.92) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            color: #fff;
+            padding: 0 10px 0 18px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 650;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.25s ease,
+                        border-color 0.25s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-shrink: 0;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow:
+                0 6px 20px rgba(125, 211, 252, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.48);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .pizduk-card .copy-btn {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.92) 0%, rgba(244, 114, 182, 0.92) 55%, rgba(196, 181, 253, 0.92) 100%);
+            box-shadow:
+                0 6px 20px rgba(244, 114, 182, 0.32),
+                inset 0 1px 0 rgba(255, 255, 255, 0.48);
+        }
+
+        .copy-btn::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.3), transparent);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow:
+                0 10px 30px rgba(125, 211, 252, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.58);
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+
+        .pizduk-card .copy-btn:hover {
+            box-shadow:
+                0 10px 30px rgba(244, 114, 182, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.58);
+        }
+
+        .copy-btn:active { transform: translateY(0) scale(0.98); }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.95) 0%, rgba(56, 189, 248, 0.95) 100%);
+            box-shadow:
+                0 6px 22px rgba(52, 211, 153, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .copy-btn .copy-content {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Happ-бейдж */
+        .happ-badge {
+            position: relative;
+            z-index: 1;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: #303030;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                0 2px 8px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .happ-badge svg {
+            width: 26px;
+            height: 26px;
+            display: block;
+        }
+
+        .copy-btn:hover .happ-badge {
+            transform: rotate(-4deg) scale(1.06);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                0 4px 14px rgba(0, 0, 0, 0.45),
+                0 0 14px rgba(255, 255, 255, 0.18);
+        }
+
+        /* ---------- INCY-бейдж (точная копия логотипа) ---------- */
+        .incy-badge {
+            position: relative;
+            z-index: 1;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: linear-gradient(180deg, #0c3b22 0%, #062112 55%, #04140b 100%);
+            border: 1.5px solid #7ce36b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                inset 0 1px 0 rgba(160, 255, 170, 0.25),
+                0 0 14px rgba(124, 227, 107, 0.45),
+                0 2px 8px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .incy-badge svg {
+            width: 28px;
+            height: 28px;
+            display: block;
+        }
+
+        .copy-btn:hover .incy-badge {
+            transform: scale(1.06);
+            box-shadow:
+                inset 0 1px 0 rgba(180, 255, 180, 0.35),
+                0 0 22px rgba(124, 227, 107, 0.7),
+                0 4px 14px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Тост */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px) scale(0.9);
+            background: rgba(10, 20, 15, 0.85);
+            border: 1px solid rgba(134, 239, 172, 0.55);
+            color: #86efac;
+            padding: 13px 28px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 6000;
+            pointer-events: none;
+            white-space: nowrap;
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            will-change: transform, opacity;
+        }
+
+        .toast::before {
+            content: "❄";
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            background: rgba(134, 239, 172, 0.18);
+            font-size: 0.8rem;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+
+        @media (max-width: 480px) {
+            .app-icon { width: 118px; height: 118px; border-radius: 28px; }
+            .title { letter-spacing: 5px; }
+            .glass-card { padding: 18px; border-radius: 22px; }
+            .ch-link-row { flex-direction: column; align-items: stretch; }
+            .copy-btn { width: 100%; justify-content: space-between; }
+            .ch-link-text { height: 44px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            #snowCanvas { display: none; }
+            .loader-screen { display: none; }
+            .container { opacity: 1; transform: none; }
+            .reveal-item { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader-screen" id="loaderScreen">
+        <svg class="loader-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/>
+            <line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/>
+        </svg>
+        <div class="loader-title">Bvpn</div>
+        <div class="loader-bar">
+            <div class="loader-bar-fill" id="loaderBarFill"></div>
+        </div>
+        <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+
+    <div class="bg-layer"></div>
+    <div class="bg-hue"></div>
+    <div class="bg-noise"></div>
+
+    <canvas id="snowCanvas"></canvas>
+
+    <div class="container" id="mainContainer">
+        <!-- Иконка -->
+        <div class="reveal-item app-icon-wrap">
+            <div class="app-icon" aria-label="Bvpn — новогодняя иконка">
+                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="bgIcon" cx="50%" cy="38%" r="75%">
+                            <stop offset="0%" stop-color="#31497a"/>
+                            <stop offset="55%" stop-color="#16213e"/>
+                            <stop offset="100%" stop-color="#070b18"/>
+                        </radialGradient>
+                        <linearGradient id="bGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="55%" stop-color="#e8f4ff"/>
+                            <stop offset="100%" stop-color="#b9d7f5"/>
+                        </linearGradient>
+                        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff2a8"/>
+                            <stop offset="50%" stop-color="#f5c242"/>
+                            <stop offset="100%" stop-color="#b97a12"/>
+                        </linearGradient>
+                        <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ff6a6a"/>
+                            <stop offset="100%" stop-color="#9e1010"/>
+                        </linearGradient>
+                        <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#2f7a4b"/>
+                            <stop offset="100%" stop-color="#0c2b18"/>
+                        </linearGradient>
+                        <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fff6c4" stop-opacity="0.95"/>
+                            <stop offset="100%" stop-color="#f5c242" stop-opacity="0"/>
+                        </radialGradient>
+                        <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                            <feGaussianBlur stdDeviation="4" result="b"/>
+                            <feMerge>
+                                <feMergeNode in="b"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <filter id="snowShadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.45"/>
+                        </filter>
+                    </defs>
+
+                    <rect width="400" height="400" fill="url(#bgIcon)"/>
+
+                    <g fill="#ffffff" opacity="0.7">
+                        <circle cx="70" cy="120" r="1.6"/>
+                        <circle cx="110" cy="70" r="1.2"/>
+                        <circle cx="300" cy="80" r="1.6"/>
+                        <circle cx="345" cy="150" r="1.2"/>
+                        <circle cx="55" cy="210" r="1.4"/>
+                        <circle cx="330" cy="235" r="1.3"/>
+                        <circle cx="145" cy="250" r="1.2"/>
+                        <circle cx="270" cy="285" r="1.4"/>
+                        <circle cx="95" cy="295" r="1.2"/>
+                        <circle cx="318" cy="310" r="1.1"/>
+                    </g>
+
+                    <path d="M20 38 Q200 72 380 38" fill="none" stroke="#3a2a12" stroke-width="3" opacity="0.8"/>
+                    <g filter="url(#softGlow)">
+                        <circle cx="70" cy="48" r="5" fill="url(#glowGold)"/>
+                        <circle cx="140" cy="57" r="5" fill="url(#glowGold)"/>
+                        <circle cx="210" cy="60" r="5" fill="url(#glowGold)"/>
+                        <circle cx="280" cy="55" r="5" fill="url(#glowGold)"/>
+                        <circle cx="345" cy="46" r="5" fill="url(#glowGold)"/>
+                    </g>
+
+                    <g fill="url(#greenGrad)">
+                        <path d="M0 0 L85 0 L65 16 L72 20 L50 30 L56 34 L28 48 L0 60 Z"/>
+                        <path d="M400 0 L315 0 L335 16 L328 20 L350 30 L344 34 L372 48 L400 60 Z"/>
+                        <path d="M0 400 L85 400 L65 384 L72 380 L50 370 L56 366 L28 352 L0 340 Z"/>
+                        <path d="M400 400 L315 400 L335 384 L328 380 L350 370 L344 366 L372 352 L400 340 Z"/>
+                    </g>
+
+                    <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.85">
+                        <g transform="translate(330 135)">
+                            <line x1="0" y1="-14" x2="0" y2="14"/>
+                            <line x1="-14" y1="0" x2="14" y2="0"/>
+                            <line x1="-10" y1="-10" x2="10" y2="10"/>
+                            <line x1="-10" y1="10" x2="10" y2="-10"/>
+                        </g>
+                        <g transform="translate(70 180) scale(0.8)">
+                            <line x1="0" y1="-12" x2="0" y2="12"/>
+                            <line x1="-12" y1="0" x2="12" y2="0"/>
+                            <line x1="-8" y1="-8" x2="8" y2="8"/>
+                            <line x1="-8" y1="8" x2="8" y2="-8"/>
+                        </g>
+                    </g>
+
+                    <g filter="url(#snowShadow)">
+                        <text x="200" y="95" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="64" font-weight="900" fill="#f7fbff" letter-spacing="2">Vpn</text>
+                    </g>
+                    <line x1="28" y1="76" x2="100" y2="76" stroke="#dff3ff" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="300" y1="76" x2="372" y2="76" stroke="#dff3ff" stroke-width="5" stroke-linecap="round"/>
+
+                    <g filter="url(#snowShadow)">
+                        <path d="M120 135 H225 C270 135 295 158 295 188 C295 210 280 225 260 232 C288 238 305 260 305 288 C305 325 275 350 225 350 H120 Z
+                                 M168 180 V222 H222 C240 222 250 212 250 200 C250 188 240 180 222 180 Z
+                                 M168 262 V308 H228 C248 308 258 298 258 285 C258 272 248 262 228 262 Z"
+                              fill="url(#bGrad)" fill-rule="evenodd"/>
+                    </g>
+
+                    <path d="M120 135 H225 C270 135 295 158 295 188" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+                    <path d="M168 180 V222 H222" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M168 262 V308 H228" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+
+                    <path d="M90 290 C120 350 290 350 320 250 C335 200 300 165 275 180"
+                          fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.92"/>
+                    <path d="M95 295 C130 345 285 345 315 255"
+                          fill="none" stroke="#d9efff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+
+                    <g>
+                        <path d="M135 125 C150 65 235 60 265 105 C215 95 175 100 135 125 Z" fill="url(#redGrad)"/>
+                        <path d="M135 125 C155 88 200 78 240 88 C210 96 175 108 148 132 Z" fill="#e8e8e8" opacity="0.35"/>
+                        <ellipse cx="135" cy="128" rx="42" ry="15" fill="#f8f8f8" transform="rotate(-14 135 128)"/>
+                        <circle cx="103" cy="138" r="17" fill="#ffffff"/>
+                        <circle cx="100" cy="140" r="12" fill="#e9eef5" opacity="0.6"/>
+                    </g>
+
+                    <g filter="url(#snowShadow)">
+                        <rect x="42" y="326" width="86" height="58" rx="7" fill="url(#redGrad)"/>
+                        <rect x="42" y="326" width="86" height="12" rx="4" fill="#ffdfdf" opacity="0.35"/>
+                        <rect x="76" y="326" width="16" height="58" fill="url(#goldGrad)"/>
+                        <rect x="42" y="346" width="86" height="12" fill="url(#goldGrad)"/>
+                        <path d="M84 326 C64 306 54 312 60 324 C66 334 78 328 84 326 Z" fill="url(#goldGrad)"/>
+                        <path d="M84 326 C104 306 114 312 108 324 C102 334 90 328 84 326 Z" fill="url(#goldGrad)"/>
+                    </g>
+                    <g filter="url(#snowShadow)">
+                        <rect x="272" y="336" width="88" height="52" rx="7" fill="url(#redGrad)"/>
+                        <rect x="272" y="336" width="88" height="10" rx="4" fill="#ffdfdf" opacity="0.35"/>
+                        <rect x="308" y="336" width="16" height="52" fill="url(#goldGrad)"/>
+                        <rect x="272" y="354" width="88" height="10" fill="url(#goldGrad)"/>
+                        <path d="M316 336 C296 316 286 322 292 334 C298 344 310 338 316 336 Z" fill="url(#goldGrad)"/>
+                        <path d="M316 336 C336 316 346 322 340 334 C334 344 322 338 316 336 Z" fill="url(#goldGrad)"/>
+                    </g>
+
+                    <g filter="url(#snowShadow)">
+                        <circle cx="55" cy="145" r="24" fill="url(#redGrad)"/>
+                        <rect x="50" y="116" width="10" height="8" rx="2" fill="url(#goldGrad)"/>
+                        <path d="M45 132 C55 124 65 128 66 140" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+                        <circle cx="348" cy="128" r="21" fill="url(#redGrad)"/>
+                        <rect x="344" y="102" width="9" height="7" rx="2" fill="url(#goldGrad)"/>
+                        <path d="M340 118 C349 111 357 114 358 124" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+                    </g>
+
+                    <path d="M0 385 C40 355 85 370 130 380 C180 392 225 365 275 378 C325 391 360 360 400 382 L400 400 L0 400 Z" fill="#ffffff" opacity="0.95"/>
+                    <path d="M0 392 C60 378 120 392 180 388 C240 384 310 396 400 388 L400 400 L0 400 Z" fill="#dceeff" opacity="0.75"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="reveal-item">
+            <div class="garland" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <div class="reveal-item">
+            <h1 class="title">Bvpn</h1>
+        </div>
+
+        <div class="reveal-item">
+            <p class="subtitle">Выбирай сервера · Подключайся</p>
+        </div>
+
+        <!-- Стек карточек -->
+        <div class="reveal-item cards-stack">
+            <!-- Карточка 1: Bvpn -->
+            <div class="card-wrap">
+                <div class="skeleton-card" id="skeletonCard">
+                    <div class="skeleton-line short"></div>
+                    <div class="skeleton-line input"></div>
+                    <div class="skeleton-line btn"></div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="shine"></div>
+                    <div class="ch-label">
+                        <span class="dot"></span>
+                        ЧС — Ссылка на подписку Bvpn
+                    </div>
+                    <div class="ch-link-row">
+                        <div class="ch-link-text" id="subLinkBvpn" data-real="http://raw.githubusercontent.com/dzabarovramazan882-max/BvpnFix/refs/heads/main/Sub.txt">••••••••••••••••••••••••••••••••••••</div>
+                        <button class="copy-btn" onclick="copyAndOpenHapp('subLinkBvpn', this)" title="Скопировать ссылку Bvpn и открыть Happ">
+                            <span class="copy-content">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Скопировать
+                            </span>
+                            <span class="happ-badge" aria-hidden="true">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon points="30,10 46,10 42,90 26,90" fill="#ffffff"/>
+                                    <polygon points="54,10 70,10 66,90 50,90" fill="#ffffff"/>
+                                    <polygon points="42,42 58,42 56,58 40,58" fill="#ffffff"/>
+                                    <polygon points="26,90 46,10 49,10 29,90" fill="#303030"/>
+                                    <polygon points="50,90 70,10 73,10 53,90" fill="#303030"/>
+                                    <polygon points="40,58 58,42 60,44 42,60" fill="#303030"/>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 2: Pizduk -->
+            <div class="card-wrap">
+                <div class="glass-card pizduk-card">
+                    <div class="shine"></div>
+                    <div class="ch-label">
+                        <span class="dot"></span>
+                        ЧС — Ссылка на подписку Pizduk
+                    </div>
+                    <div class="ch-link-row">
+                        <div class="ch-link-text" id="subLinkPizduk" data-real="https://raw.githubusercontent.com/PizdukMod/PizdukVPN/refs/heads/main/sub">••••••••••••••••••••••••••••••••••••</div>
+                        <button class="copy-btn" onclick="copyAndOpenHapp('subLinkPizduk', this)" title="Скопировать ссылку Pizduk и открыть Happ">
+                            <span class="copy-content">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Скопировать
+                            </span>
+                            <span class="happ-badge" aria-hidden="true">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon points="30,10 46,10 42,90 26,90" fill="#ffffff"/>
+                                    <polygon points="54,10 70,10 66,90 50,90" fill="#ffffff"/>
+                                    <polygon points="42,42 58,42 56,58 40,58" fill="#ffffff"/>
+                                    <polygon points="26,90 46,10 49,10 29,90" fill="#303030"/>
+                                    <polygon points="50,90 70,10 73,10 53,90" fill="#303030"/>
+                                    <polygon points="40,58 58,42 60,44 42,60" fill="#303030"/>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 3: Warp-ЧС(Bvpn) -->
+            <div class="card-wrap">
+                <div class="glass-card warp-card">
+                    <div class="shine"></div>
+                    <div class="ch-label">
+                        <span class="dot"></span>
+                        Warp-ЧС(Bvpn)
+                    </div>
+                    <div class="ch-link-row">
+                        <div class="ch-link-text" id="subLinkWarp">••••••••••••••••••••••••••••••••••••</div>
+                        <button class="copy-btn" onclick="copyAndOpenIncy(this)" title="Скопировать Warp-конфиг и открыть INCY">
+                            <span class="copy-content">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Скопировать
+                            </span>
+                            <!-- Иконка INCY -->
+                            <span class="incy-badge" aria-hidden="true">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="incyText" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#a6f57a"/>
+                                            <stop offset="55%" stop-color="#6ee05f"/>
+                                            <stop offset="100%" stop-color="#d8ff6a"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <text x="50" y="64" text-anchor="middle"
+                                          font-family="Arial Black, Arial, sans-serif"
+                                          font-size="34" font-weight="900"
+                                          letter-spacing="1"
+                                          fill="url(#incyText)">INCY</text>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Ссылка скопирована</div>
+
+    <!-- Скрытый конфиг Warp -->
+    <script type="text/plain" id="warpConfig">
+[Interface]
+PrivateKey = 81sCPGP+xmcetw/wfM0wvtAsxTqa0sE92UnAEG0MTrY=
+Address = 172.16.0.2, 2606:4700:110:8362:e591:4d59:4e78:40c4
+DNS = 1.1.1.1, 1.0.0.1, 2606:4700:4700::1111, 2606:4700:4700::1001
+MTU = 1280
+S1 = 0
+S2 = 0
+S3 = 0
+S4 = 0
+Jc = 6
+Jmin = 10
+Jmax = 50
+H1 = 1
+H2 = 2
+H3 = 3
+H4 = 4
+I1 = <b 0xc5000000010826d86f66ad7ce163000044d0281711d7710685a10bafa4d241fe2c9bf06b04d70fe08bf8179abba90d0b6a9669fe8afae5600934c2da89bcbd3c5546914323abe59e17963d18214487c24351a70f9e249d46481879825301cd0e271277d7461827f2237b6ddfda7becd1402ab7520c61bf00089f5539dea5080f287906faa23ca79ed139baa90ca7362038477e9947194c2e7285e649bd4072f5caad7a09e18ccac98a8e5d128ceb389274ec4ec83ad2df56c7bcf6f31ac46915a7d793983af1a09e7c14857efcd67f66b7c6c7caec9bfb94ce69eda984acf7d03418ffde28dfc83564b0fbd9c87da81a7c3a7d92aefb99ce6b839fb034c68f35b5c9a1c65d14e1db5d8431224f4fc46f2ff65805c69d4e6fd63b7980a938f6338ab4f5716b17730e718128fd03023cbe67e8a2333a65b9136a1a546070f62e202cd65b000fa46d8c78161fc13d231c336116bc13bcc6af8b1bce505cb47541b0b4e92ba9bc6fc1e33be808d39c97d21722cb6d13a24ab2438c6527495bded7173337a96db10e7c7cb0dff3855dba80665ff5a8f371d4d4dcb8bfbc5d51c9c882b21381c0c18b95e5372138a4c21d52255528ce197fbeb16e2d582a47cc9e19bdb50ac8df0c8984a0b302bb6e3076c26532d264a73bd3fb169d16b0ce290ed1ccb0b7b8f9030e6631ddeb5f26c69a115c89535bdacb2ce8b452d1ced9f9a89c36592bfabf4d7d037f7ed1acc846e42a7649d2abe188b10a8f3bd5b85b22b0509cb4f5ce0d43895ce52b4ca13828210ef6cf71f6cd3b6372a54ee2a49c7eee576b79f9dec4547fe91fc156d57ab0ccbfd727ebe0a825e22ce4c1a002b148481e9654db6cd53b1c24a690772e23dcf5a4c5a4fb955adfc0532d7ca36ab577929db56865b1ecb89667f5289ff0a9824d4c28045b95c06edae09429d80d2d2badc30a19acbe7e82a56ba99fb3e3238ee1e72a2445910be5d28b59337194b29256288c3ad2808f435dd46bebd9b0ccd1e7c4d0f8df811c80baa0d2f6b351e793308498bc30e5dbcab406e23776e22d97ce4ab5e963d0676e376baa13ae43d25c0d3bea1b4798afabadd78709768b9de5deba8217d744f5958d44cacf42d7ea3733375df16cded5701c6c8e8db8416c440aa1cb5db684a1a4f39e24038b90ddd35b1e5fa2c10a79180023c81b4e6bdcce0ed63357005e180b1312e5d4b33d292ca2e9bdbbae747ba15b4fc17e79d01b0c9329d201d5a64f7967832b67a8c673ca8f125c12be31d4fc22104f3e0621fa50ccc228d6bb688c3d2deb56ce547a700100b010d84d90878dc51fe67247e732ec6db944c6cec4b1608d71b0f8d471772bde6a153768fe53c9d2bf5a33630e8bdddffe8ae90ce852fb5263bd6a61df140b0fe114cca39a292e82ef0a7e4f4638b999e465e22c875bbd0310e275bb70e4f66d8da235d93011208d7dec3ead4e826d53518b53b600d30fc40ba74ebff0f6e5b99756f594827b4c18fa54d7840156b485d1c4246a78fea594fad626fb6fb7a40ecb6e3a4957a051a43bdd34ffb576dea0c55b7227df74bdd71ad9f2e28b24bee3aaafe8123f1794e7b9d67093fc1bea931f54453d9e8ceec8d568052d99a1cb2ab051ff496eaa4122156a8dd261a9da2db64c0e9555ac657794c9ff46e6c3eb7ea57dfd762033fc094e2449baf2ae5772829d0cadd95565c74015ced5bc1d559c99ec28e2799e47f0a53589cc936ce094f5e18fccd7c97ad8cff05346cf5588cbb7afa1e3>
+ContentPaddingAddition = 27-97
+RekeyAfterTime = 116-131
+RekeyTimeout = 6-9
+RejectAfterTime = 171-196
+KeepaliveTimeout = 9-16
+MaxHandshakeAttempts = 18-26
+RandomTrailers = on
+DisableCookies = on
+
+[Peer]
+PublicKey = bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+AllowedIPs = 1.0.0.0/8, 2.0.0.0/7, 4.0.0.0/6, 8.0.0.0/7, 11.0.0.0/8, 12.0.0.0/6, 16.0.0.0/4, 32.0.0.0/3, 64.0.0.0/3, 96.0.0.0/4, 112.0.0.0/5, 120.0.0.0/6, 124.0.0.0/7, 126.0.0.0/8, 128.0.0.0/3, 160.0.0.0/5, 168.0.0.0/8, 169.0.0.0/9, 169.128.0.0/10, 169.192.0.0/11, 169.224.0.0/12, 169.240.0.0/13, 169.248.0.0/14, 169.252.0.0/15, 169.255.0.0/16, 170.0.0.0/7, 172.0.0.0/12, 172.32.0.0/11, 172.64.0.0/10, 172.128.0.0/9, 173.0.0.0/8, 174.0.0.0/7, 176.0.0.0/4, 192.0.0.0/9, 192.128.0.0/11, 192.160.0.0/13, 192.169.0.0/16, 192.170.0.0/15, 192.172.0.0/14, 192.176.0.0/12, 192.192.0.0/10, 193.0.0.0/8, 194.0.0.0/7, 196.0.0.0/6, 200.0.0.0/5, 208.0.0.0/4, 224.0.0.0/4, ::/1, 8000::/2, c000::/3, e000::/4, f000::/5, f800::/6, fe00::/9, fec0::/10, ff00::/8
+Endpoint = engage.cloudflareclient.com:2408
+    </script>
+
+    <script>
+        /* ================= ПЛАВНАЯ ЗАГРУЗКА ================= */
+        (function initLoader() {
+            const loader = document.getElementById('loaderScreen');
+            const barFill = document.getElementById('loaderBarFill');
+            const percentEl = document.getElementById('loaderPercent');
+            const container = document.getElementById('mainContainer');
+            const skeleton = document.getElementById('skeletonCard');
+
+            const duration = 1400;
+            const start = performance.now();
+            let lastPercent = -1;
+
+            function easeOutCubic(t) {
+                return 1 - Math.pow(1 - t, 3);
+            }
+
+            function tick(now) {
+                const t = Math.min((now - start) / duration, 1);
+                const percent = Math.floor(easeOutCubic(t) * 100);
+
+                if (percent !== lastPercent) {
+                    lastPercent = percent;
+                    barFill.style.width = percent + '%';
+                    percentEl.textContent = percent + '%';
+                }
+
+                if (t < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    setTimeout(finishLoading, 250);
+                }
+            }
+
+            function finishLoading() {
+                loader.classList.add('hidden');
+                setTimeout(() => container.classList.add('revealed'), 120);
+                setTimeout(() => skeleton.classList.add('hidden'), 900);
+                setTimeout(() => loader.remove(), 1000);
+            }
+
+            requestAnimationFrame(tick);
+        })();
+
+        /* ================= СНЕГ ================= */
+        (function initSnow() {
+            const canvas = document.getElementById('snowCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let W, H, flakes = [], rafId;
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reducedMotion) return;
+
+            const SPRITES = [];
+            const SPRITE_SIZES = [6, 10, 16, 24];
+            SPRITE_SIZES.forEach(size => {
+                const c = document.createElement('canvas');
+                const dpr = Math.min(devicePixelRatio || 1, 2);
+                c.width = size * dpr;
+                c.height = size * dpr;
+                const g = c.getContext('2d');
+                g.scale(dpr, dpr);
+                const r = size / 2;
+                const grad = g.createRadialGradient(r, r, 0, r, r, r);
+                grad.addColorStop(0, 'rgba(255,255,255,0.98)');
+                grad.addColorStop(0.35, 'rgba(220,240,255,0.75)');
+                grad.addColorStop(1, 'rgba(200,230,255,0)');
+                g.fillStyle = grad;
+                g.beginPath();
+                g.arc(r, r, r, 0, Math.PI * 2);
+                g.fill();
+                g.fillStyle = 'rgba(255,255,255,0.95)';
+                g.beginPath();
+                g.arc(r, r, r * 0.25, 0, Math.PI * 2);
+                g.fill();
+                SPRITES.push({ canvas: c, size });
+            });
+
+            function getCount() {
+                return Math.min(140, Math.max(50, Math.floor(window.innerWidth / 10)));
+            }
+
+            function resize() {
+                const dpr = Math.min(devicePixelRatio || 1, 2);
+                W = window.innerWidth;
+                H = window.innerHeight;
+                canvas.width = W * dpr;
+                canvas.height = H * dpr;
+                canvas.style.width = W + 'px';
+                canvas.style.height = H + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function makeFlake(randomY) {
+                const depth = Math.random();
+                const spriteIndex = depth < 0.35 ? 0 : depth < 0.65 ? 1 : depth < 0.88 ? 2 : 3;
+                return {
+                    x: Math.random() * W,
+                    y: randomY ? Math.random() * H : -20,
+                    sprite: SPRITES[spriteIndex],
+                    speed: 0.4 + depth * 1.6,
+                    drift: (Math.random() - 0.5) * 0.8,
+                    sway: Math.random() * Math.PI * 2,
+                    swaySpeed: 0.008 + Math.random() * 0.02,
+                    swayAmp: 0.4 + Math.random() * 1.2,
+                    alpha: 0.35 + depth * 0.6
+                };
+            }
+
+            function init() {
+                resize();
+                flakes = Array.from({ length: getCount() }, () => makeFlake(true));
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    f.y += f.speed;
+                    f.sway += f.swaySpeed;
+                    f.x += Math.sin(f.sway) * f.swayAmp * 0.4 + f.drift;
+
+                    if (f.y > H + 20) { f.y = -20; f.x = Math.random() * W; }
+                    if (f.x < -20) f.x = W + 20;
+                    else if (f.x > W + 20) f.x = -20;
+
+                    const s = f.sprite.size;
+                    ctx.globalAlpha = f.alpha;
+                    ctx.drawImage(f.sprite.canvas, f.x - s / 2, f.y - s / 2, s, s);
+                }
+                ctx.globalAlpha = 1;
+                rafId = requestAnimationFrame(draw);
+            }
+
+            init();
+            draw();
+
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    resize();
+                    flakes.forEach(f => {
+                        if (f.x > W) f.x = Math.random() * W;
+                        if (f.y > H) f.y = Math.random() * H;
+                    });
+                }, 150);
+            }, { passive: true });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    cancelAnimationFrame(rafId);
+                } else if (!rafId) {
+                    draw();
+                }
+            });
+        })();
+
+        /* ================= ЛОГИКА ================= */
+        async function copyToClipboard(text) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                }
+            } catch (e) { console.warn('Clipboard API:', e); }
+
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, ta.value.length);
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch (e) {
+                console.warn('execCommand:', e);
+                return false;
+            }
+        }
+
+        let toastTimer;
+        function showToast(text, duration = 2200) {
+            const toast = document.getElementById('toast');
+            toast.textContent = text;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), duration);
+        }
+
+        // Безопасное Base64 (UTF-8 + URL-safe)
+        function toBase64Url(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            bytes.forEach(b => { bin += String.fromCharCode(b); });
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        // Клик по скрытой ссылке для deep link
+        function triggerDeepLink(uri) {
+            const a = document.createElement('a');
+            a.href = uri;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        /* ---------- Карточки 1 и 2: Happ ---------- */
+        async function copyAndOpenHapp(linkId, btn) {
+            if (btn.dataset.busy === '1') return;
+            btn.dataset.busy = '1';
+
+            const url = document.getElementById(linkId).getAttribute('data-real');
+            const original = btn.innerHTML;
+
+            await copyToClipboard(url);
+
+            btn.classList.add('copied');
+            btn.innerHTML = `
+                <span class="copy-content">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    Скопировано · Открываем Happ
+                </span>
+            `;
+
+            showToast('Ссылка скопирована · Открываем Happ');
+
+            triggerDeepLink('happ://add/' + url);
+
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                btn.innerHTML = original;
+                delete btn.dataset.busy;
+            }, 2400);
+        }
+
+        /* ---------- Карточка 3: INCY (incy://open + incy://import/{base64}) ---------- */
+        async function copyAndOpenIncy(btn) {
+            if (btn.dataset.busy === '1') return;
+            btn.dataset.busy = '1';
+
+            const config = document.getElementById('warpConfig').textContent.trim();
+            const original = btn.innerHTML;
+
+            await copyToClipboard(config);
+
+            btn.classList.add('copied');
+            btn.innerHTML = `
+                <span class="copy-content">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    Скопировано · Открываем INCY
+                </span>
+            `;
+
+            showToast('Конфиг скопирован · Открываем INCY');
+
+            // 1) Сначала запускаем приложение INCY
+            triggerDeepLink('incy://open');
+
+            // 2) Через небольшую задержку передаём конфиг в Base64
+            const base64 = toBase64Url(config);
+            setTimeout(() => {
+                triggerDeepLink('incy://import/' + base64);
+            }, 450);
+
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                btn.innerHTML = original;
+                delete btn.dataset.busy;
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
