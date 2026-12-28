@@ -2800,7 +2800,7 @@ html body[data-theme="hacker"] .cards-stack .glass-card .copy-btn{background:#2c
     $('themeList').onclick=e=>{const b=e.target.closest('[data-theme-id]');if(b){theme(b.dataset.themeId);$('themeList').hidden=true;}};
     $('themeList').onpointerdown=e=>e.stopPropagation();
 
-    const T={"Главная":["Home","ホーム"], "Нет интернета":["You are offline","オフラインです"], "Интернет снова есть":["Back online","オンラインに戻りました"], "Включить отклик датчика":["Enable motion glare","センサーの光を有効化"], "Работает": ["Working", "稼働中"], "Есть сбои": ["Some issues", "一部不具合"], "Не работает": ["Down", "停止中"], "Проверяю…": ["Checking…", "確認中…"], "Подписка не отвечает": ["Subscription not responding", "購読リンクが応答しません"], "Нет данных": ["No data", "データなし"], "БС — Ссылка на подписку от https://t.me/FreeUlitka":["БС — subscription link from https://t.me/FreeUlitka","БС — https://t.me/FreeUlitka の購読リンク"], "ЧС — Ссылка на подписку Pizduk 2": ["ЧС — Pizduk 2 subscription link", "ЧС — Pizduk 2購読リンク"], "Второй ключ — если первый не подключается.": ["Second key, if the first one fails.", "1つ目がつながらない時の予備キー。"], "Сервер только для Telegram от Bvpn и Pizduk": ["Telegram-only server by Bvpn and Pizduk", "BvpnとPizdukのTelegram専用サーバー"], "Открыть в Happ": ["Open in Happ", "Happで開く"], "Открыть в INCY": ["Open in INCY", "INCYで開く"], "Скопировать сервер": ["Copy server", "サーバーをコピー"], "Без VPN": ["No VPN", "VPNなし"], "Задержка, мс": ["Ping, ms", "遅延 ms"], "Загрузка, Мбит/с": ["Download, Mbps", "下り Mbps"], "Отдача, Мбит/с": ["Upload, Mbps", "上り Mbps"], "Начать тест": ["Start test", "テスト開始"], "Остановить": ["Stop", "停止"], "Назад": ["Back", "戻る"], "Измеряю…": ["Testing…", "測定中…"], "Готово": ["Done", "完了"], "Нет связи с сервером теста. Проверьте интернет или VPN.": ["Cannot reach the test server. Check your internet or VPN.", "テストサーバーに接続できません。回線かVPNを確認してください。"], "Выберите режим, сами включите или выключите VPN и начните тест.": ["Pick a mode, switch your VPN on or off yourself, then start.", "モードを選び、VPNを自分で切り替えてから開始します。"], "Тест идёт через серверы Cloudflare и тратит трафик.": ["The test uses Cloudflare servers and consumes data.", "Cloudflareのサーバーを使い、通信量を消費します。"], "Test WiFi — скорость интернета": ["Test WiFi — internet speed", "Test WiFi — 回線速度"], "Начать тест": ["Start test", "テスト開始"], "Идёт проверка…": ["Testing…", "測定中…"], "Пинг, мс": ["Ping, ms", "Ping (ms)"], "Загрузка": ["Download", "下り"], "Отдача": ["Upload", "上り"], "Тест идёт через серверы Cloudflare и может израсходовать сотни мегабайт трафика. С включённым VPN измеряется скорость через VPN.": ["Uses Cloudflare servers and may use hundreds of MB. With a VPN on, it measures the VPN speed.", "Cloudflareのサーバーを使い、数百MB通信することがあります。VPN接続中はVPN経由の速度を測ります。"], "Не удалось измерить. Проверьте интернет и повторите.": ["Test failed. Check the connection and retry.", "測定できません。接続を確認して再試行してください。"], "Готово": ["Done", "完了"], "Не найден файл music.mp3": ["music.mp3 not found", "music.mp3が見つかりません"], "В каком приложении открыть?":["Which app to open?","どのアプリで開きますか？"], "Warp-ЧС(Bvpn) Cloudflare": ["Warp-ЧС(Bvpn) Cloudflare", "Warp-ЧС(Bvpn) Cloudflare"], "Конфиг AmneziaWG для приложения INCY.": ["AmneziaWG config for the INCY app.", "INCY用のAmneziaWG設定です。"], "1. Обновите INCY до последней версии. 2. Скопируйте конфиг и в INCY обычно нажмите «+» → импорт из буфера. 3. Не помогло — удалите старый профиль и импортируйте снова.": ["1. Update INCY. 2. Copy the config, then in INCY usually tap “+” → import from clipboard. 3. Still failing: delete the old profile and import again.", "1. INCYを最新版にします。2. 設定をコピーし、INCYで通常「+」→クリップボードからインポート。3. だめなら古いプロファイルを削除して再インポートします。"], "Скопировано":["Copied","コピーしました"], "Warp AmneziaWG": ["Warp AmneziaWG", "Warp AmneziaWG"], "Конфиг AmneziaWG: импортируйте в приложение AmneziaWG или AmneziaVPN.": ["AmneziaWG config: import it into AmneziaWG or AmneziaVPN.", "AmneziaWGの設定：AmneziaWGかAmneziaVPNにインポートします。"], "Скачать .conf": ["Download .conf", ".confをダウンロード"], "Bvpn — подписки и быстрое подключение":["Bvpn — subscriptions and quick connect","Bvpn — 購読と簡単接続"], "Открыть в приложении": ["Open in app", "アプリで開く"], "Скопировать ссылку": ["Copy link", "リンクをコピー"], "Скопировать конфиг": ["Copy config", "設定をコピー"], "QR-код": ["QR code", "QRコード"], "Не добавляется?": ["Not working?", "追加できない？"], "Скопировать запасную ссылку": ["Copy backup link", "予備リンクをコピー"], "Наведите камеру телефона или сканер в приложении.": ["Scan with your phone camera or the in-app scanner.", "スマホのカメラかアプリのスキャナーで読み取ってください。"], "Если ничего не открылось, скопируйте ссылку": ["If nothing opened, copy the link", "何も開かなければリンクをコピーしてください"], "1. Скопируйте ссылку и в приложении обычно нажмите «+» → добавить из буфера. 2. Если подписка уже есть, обновите её значком ⟳. 3. Не помогло — удалите и добавьте снова или возьмите запасную.": ["1. Copy the link, then in the app usually tap “+” → add from clipboard. 2. If the subscription exists, refresh it with ⟳. 3. Still failing: delete and add again, or use the backup.", "1. リンクをコピーし、アプリで通常「+」→クリップボードから追加。2. 追加済みなら⟳で更新。3. だめなら削除して再追加するか、予備を使ってください。"], "1. Скопируйте конфиг и в INCY обычно нажмите «+» → импорт из буфера. 2. Не помогло — удалите старый профиль и импортируйте снова или возьмите ссылку Mix.": ["1. Copy the config, then in INCY usually tap “+” → import from clipboard. 2. Still failing: delete the old profile and import again, or use the Mix link.", "1. 設定をコピーし、INCYで通常「+」→クリップボードからインポート。2. だめなら古いプロファイルを削除して再インポートするか、Mixのリンクを使ってください。"], "Нажмите «Открыть в приложении» на нужной карточке или скопируйте ссылку.": ["Tap “Open in app” on a card, or copy the link.", "カードの「アプリで開く」を押すか、リンクをコピーします。"], "Основной вариант: три ссылки, не работает одна — листайте стрелками.": ["Main choice: three links; if one fails, use the arrows.", "基本はこれ。3つのリンクがあり、つながらなければ矢印で切替。"], "Запасной список проекта PizdukVPN — если Mix не подключается.": ["Backup list from the PizdukVPN project, if Mix fails.", "Mixがつながらない時のPizdukVPNの予備リスト。"], "Готовый конфиг для приложения INCY, без подписки по ссылке.": ["Ready-made config for the INCY app, no subscription link.", "INCY用の設定ファイル。購読リンクは不要。"], "Установите приложение из списка ниже.": ["Install an app from the list below.", "下のリストからアプリをインストールします。"], "Android: Happ, INCY, v2rayNG, Hiddify": ["Android: Happ, INCY, v2rayNG, Hiddify", "Android: Happ、INCY、v2rayNG、Hiddify"], "iOS: Happ, INCY, Hiddify, Streisand (не все есть в российском App Store)": ["iOS: Happ, INCY, Hiddify, Streisand (not all are in the Russian App Store)", "iOS: Happ、INCY、Hiddify、Streisand（ロシアのApp Storeにないものもあります）"], "ПК: Happ, INCY, v2rayN, Hiddify": ["PC: Happ, INCY, v2rayN, Hiddify", "PC: Happ、INCY、v2rayN、Hiddify"], "Кнопка сама открывает только Happ или INCY. В других клиентах вставьте скопированное вручную. Для Warp берите INCY.": ["The button opens only Happ or INCY. In other apps paste it yourself. Use INCY for Warp.", "ボタンで開くのはHappかINCYだけです。他のアプリには手動で貼り付けてください。WarpはINCYを使ってください。"], "Шестерёнка: звук и язык. В «Дополнительно» — тема, таймер и подарок.": ["Gear: sound, music and language. “More” holds theme, timer and gift.", "歯車：音・音楽・言語。「その他」にテーマ、タイマー、ギフト。"], "Дополнительно": ["More", "その他"], "Открыть подарок": ["Open the gift", "ギフトを開く"], "Как скачать Happ на Android-устройство?": ["How to get Happ on an Android device?", "AndroidにHappをインストールするには？"], "Установка через официальный APK. Этот способ подходит для всех смартфонов на Android, включая Huawei и Honor без сервисов Google.": ["Installing the official APK. This works on all Android phones, including Huawei and Honor without Google services.", "公式APKからのインストール。Googleサービスのない Huawei や Honor を含む、すべてのAndroidスマートフォンで使えます。"], "Перейдите на официальный источник: откройте официальную страницу Happ и в разделе Android нажмите Download APK.": ["Go to the official source: open the official Happ page and tap Download APK in the Android section.", "公式の配布元へ：Happの公式ページを開き、AndroidのDownload APKを押します。"], "Официальная страница Happ": ["Official Happ page", "Happ公式ページ"], "Скачать Happ.apk (последний релиз)": ["Download Happ.apk (latest release)", "Happ.apkをダウンロード（最新版）"], "Откройте скачанный файл: найдите Happ.apk в папке «Загрузки» через файловый менеджер и нажмите на него.": ["Open the file: find Happ.apk in Downloads with a file manager and tap it.", "ファイルマネージャーで「ダウンロード」内のHapp.apkを見つけてタップします。"], "Разрешите установку. Если система предупредит о неизвестных источниках, разрешите установку только для браузера или файлового менеджера, через который открываете файл. Название пункта меню зависит от модели телефона и версии Android.": ["Allow the installation. If warned about unknown sources, allow it only for the browser or file manager you are using. The menu name depends on the phone and Android version.", "インストールを許可します。提供元不明の警告が出た場合は、ファイルを開くブラウザやファイルマネージャーだけに許可してください。項目名は機種やAndroidのバージョンで異なります。"], "Завершите установку: вернитесь к файлу, нажмите «Установить» и дождитесь окончания. После этого разрешение на неизвестные источники можно снова отключить.": ["Finish: go back to the file, tap Install and wait. You can then turn the unknown sources permission off again.", "ファイルに戻って「インストール」を押し、完了を待ちます。その後、許可はオフに戻せます。"], "Вопрос": ["Question", "質問"], "Как скачать Incy и Happ на iOS (iPhone)?": ["How to get Incy and Happ on iOS (iPhone)?", "iPhoneでIncyとHappを入手するには？"], "Если приложения есть в App Store вашей страны, просто установите их. В российском App Store прежних версий нет, для них нужен аккаунт другого региона.": ["If the apps are in your country’s App Store, just install them. The original versions are not in the Russian App Store; you need an account from another region.", "お住まいの国のApp Storeにあれば、そのままインストールしてください。ロシアのApp Storeには元のアプリがないため、別の地域のアカウントが必要です。"], "Отмените подписки и потратьте остаток на балансе Apple ID.": ["Cancel subscriptions and spend your Apple ID balance.", "サブスクリプションを解約し、Apple IDの残高を使い切ります。"], "Откройте «Настройки» → ваше имя → «Медиаконтент и покупки» → «Просмотреть» → «Страна или регион».": ["Open Settings → your name → Media & Purchases → View Account → Country/Region.", "「設定」→自分の名前→「メディアと購入」→「アカウントを表示」→「国または地域」を開きます。"], "Выберите страну, где вы находитесь или можете оплатить покупки, примите условия и укажите настоящие данные для этого региона.": ["Choose the country you are in or can pay in, accept the terms and enter real details for that region.", "滞在している国、または支払いができる国を選び、規約に同意して、その地域の正しい情報を入力します。"], "В App Store найдите «Happ - Proxy Utility» (разработчик Flyfrog LLC) и «INCY» (разработчик LLC ITDEV) и нажмите «Загрузить».": ["In the App Store find “Happ - Proxy Utility” (by Flyfrog LLC) and “INCY” (by LLC ITDEV) and tap Get.", "App Storeで「Happ - Proxy Utility」（Flyfrog LLC）と「INCY」（LLC ITDEV）を探して入手します。"], "Проверяйте разработчика: есть копии с похожими названиями. Если смените регион обратно, не удаляйте приложения: скачать их снова может не получиться.": ["Check the developer: there are look-alike copies. If you switch the region back, keep the apps installed: you may not be able to download them again.", "開発元を確認してください（よく似た偽アプリがあります）。地域を戻す場合はアプリを削除しないでください。再ダウンロードできないことがあります。"], "ЧС — Ссылка на подписку V3 Mix - от BVPN":["ЧС — V3 Mix subscription link - by BVPN","ЧС — V3 Mix購読リンク - BVPN"], "ЧС — Ссылка на подписку V2 Mix - от BVPN":["ЧС — V2 Mix subscription link - by BVPN","ЧС — V2 Mix購読リンク - BVPN"], "Следующая ссылка":["Next link","次のリンク"], "Предыдущая ссылка":["Previous link","前のリンク"], "Не открылось? Открыть через t.me":["Did not open? Try via t.me","開かない場合は t.me から"], "Для Telegram":["For Telegram","Telegram用"],"Подключить прокси":["Connect proxy","プロキシに接続"], "Как пользоваться": ["How to use", "使い方"], "Установите приложение Happ (для Mix и Pizduk) или INCY (для Warp).": ["Install Happ (for Mix and Pizduk) or INCY (for Warp).", "Happ（Mix・Pizduk用）かINCY（Warp用）をインストールします。"], "Нажмите «Скопировать» на нужной карточке: приложение откроется само.": ["Tap “Copy” on a card: the app will open.", "カードの「コピー」を押すと、アプリが開きます。"], "Если ссылка не добавилась, вставьте её в приложении вручную.": ["If the link was not added, paste it in the app yourself.", "追加されない場合は、アプリに手動で貼り付けてください。"], "Шестерёнка: звук и язык. Слева тема, справа таймер.": ["Gear: sound, music and language. Theme on the left, timer on the right.", "歯車：音・音楽・言語。左はテーマ、右はタイマー。"], "Понятно": ["Got it", "OK"], "Bvpn.Net — Новый год": ["Bvpn.Net — New Year", "Bvpn.Net — 新年"], "Техподдержка в Telegram": ["Telegram support", "Telegramサポート"], "Техподдержка · t.me/NikoSouls": ["Support · t.me/NikoSouls", "サポート · t.me/NikoSouls"], "Поддержка проекта": ["Support the project", "プロジェクトを支援"], "Поддержка · pay.cloudtips.ru": ["Donate · pay.cloudtips.ru", "寄付 · pay.cloudtips.ru"], "Поддержка": ["Donate", "支援する"], "Открыть настройки оптимизации": ["Open settings", "設定を開く"], "Оптимизация": ["Settings", "設定"], "Закрыть": ["Close", "閉じる"], "FPS снега": ["Snow FPS", "雪のFPS"], "Звук кнопок": ["Button sounds", "ボタン音"], "Музыка": ["Music", "音楽"], "Язык": ["Language", "言語"], "Оптимизировать ядро": ["Optimize core", "コアを最適化"], "Ядро оптимизировано": ["Core optimized", "最適化しました"], "Выбирай сервера · Подключайся": ["Pick a server · Connect", "サーバーを選んで接続"], "ЧС — Ссылка на подписку Mix - от BVPN": ["ЧС — Mix subscription link - by BVPN", "ЧС — Mix購読リンク - BVPN"], "ЧС — Ссылка на подписку Pizduk": ["ЧС — Pizduk subscription link", "ЧС — Pizduk購読リンク"], "Скопировать ссылку Mix и открыть Happ": ["Copy the Mix link and open Happ", "Mixのリンクをコピーして Happ を開く"], "Скопировать ссылку Pizduk и открыть Happ": ["Copy the Pizduk link and open Happ", "Pizdukのリンクをコピーして Happ を開く"], "Скопировать INCY-конфиг и открыть INCY": ["Copy the INCY config and open INCY", "INCY設定をコピーして開く"], "Скопировать": ["Copy", "コピー"], "Закрыть подарок": ["Close the gift", "ギフトを閉じる"], "Нажми, чтобы открыть подарок": ["Tap to open the gift", "タップしてギフトを開く"], "Нажми на подарок!": ["Tap the gift!", "ギフトをタップ！"], "Внутри спрятан сюрприз 🎁": ["A surprise is inside 🎁", "中にサプライズがあります 🎁"], "❄ Ты нашёл пасхалку Bvpn! С Новым годом! ❄": ["❄ You found the Bvpn easter egg! Happy New Year! ❄", "❄ Bvpnの隠し要素を発見！あけましておめでとう！ ❄"], "С Новым годом! 🎄": ["Happy New Year! 🎄", "あけましておめでとう！ 🎄"], "Пусть новый год принесёт только хорошие сервера и высокую скорость!": ["May the new year bring only good servers and high speed!", "新年が良いサーバーと高速通信をもたらしますように！"], "Спасибо!": ["Thank you!", "ありがとう！"], "🎁 Пасхалка найдена!": ["🎁 Easter egg found!", "🎁 隠し要素を発見！"], "Ссылка скопирована": ["Link copied", "リンクをコピーしました"], "Ссылка не найдена": ["Link not found", "リンクが見つかりません"], "Скопировано · Открываем Happ": ["Copied · Opening Happ", "コピー完了 · Happを開きます"], "Ссылка скопирована · Открываем Happ": ["Link copied · Opening Happ", "コピー完了 · Happを開きます"], "Скопировано · Открываем INCY": ["Copied · Opening INCY", "コピー完了 · INCYを開きます"], "INCY-конфиг скопирован · Открываем INCY": ["INCY config copied · Opening INCY", "INCY設定をコピー · INCYを開きます"], "Ошибка копирования": ["Copy failed", "コピーに失敗しました"], "Ошибка копирования INCY": ["INCY copy failed", "INCYのコピーに失敗しました"], "INCY-конфиг не найден": ["INCY config not found", "INCY設定がありません"], "Ошибка: INCY-конфиг повреждён": ["Error: INCY config is damaged", "エラー: INCY設定が破損しています"], "Ядро оптимизировано · FPS 30 · Liquid glass off": ["Core optimized · FPS 30 · Liquid glass off", "最適化完了 · FPS 30 · Liquid glass オフ"], "Liquid glass включён": ["Liquid glass on", "Liquid glass オン"], "Liquid glass выключен": ["Liquid glass off", "Liquid glass オフ"], "Звук включён": ["Sound on", "音オン"], "Звук выключен": ["Sound off", "音オフ"], "Музыка включена": ["Music on", "音楽オン"], "Музыка выключена": ["Music off", "音楽オフ"], "Таймер до Нового года": ["New Year countdown", "新年カウントダウン"], "До Нового года": ["Until New Year", "新年まで"], "дней": ["days", "日"], "часов": ["hours", "時間"], "минут": ["minutes", "分"], "секунд": ["seconds", "秒"], "🎉 С Новым годом! 🎉": ["🎉 Happy New Year! 🎉", "🎉 あけましておめでとう！ 🎉"], "Тема": ["Theme", "テーマ"], "Новогодний": ["New Year", "お正月"], "Белый": ["White", "白"], "Чёрный": ["Black", "黒"], "Neo": ["Neo", "Neo"], "Хакерский": ["Hacker", "ハッカー"], "🔊 Нажмите, чтобы включить музыку": ["🔊 Tap to play music", "🔊 タップして音楽を再生"]};
+    const T={"Темы":["Themes","テーマ"], "Главная":["Home","ホーム"], "Нет интернета":["You are offline","オフラインです"], "Интернет снова есть":["Back online","オンラインに戻りました"], "Включить отклик датчика":["Enable motion glare","センサーの光を有効化"], "Работает": ["Working", "稼働中"], "Есть сбои": ["Some issues", "一部不具合"], "Не работает": ["Down", "停止中"], "Проверяю…": ["Checking…", "確認中…"], "Подписка не отвечает": ["Subscription not responding", "購読リンクが応答しません"], "Нет данных": ["No data", "データなし"], "БС — Ссылка на подписку от https://t.me/FreeUlitka":["БС — subscription link from https://t.me/FreeUlitka","БС — https://t.me/FreeUlitka の購読リンク"], "ЧС — Ссылка на подписку Pizduk 2": ["ЧС — Pizduk 2 subscription link", "ЧС — Pizduk 2購読リンク"], "Второй ключ — если первый не подключается.": ["Second key, if the first one fails.", "1つ目がつながらない時の予備キー。"], "Сервер только для Telegram от Bvpn и Pizduk": ["Telegram-only server by Bvpn and Pizduk", "BvpnとPizdukのTelegram専用サーバー"], "Открыть в Happ": ["Open in Happ", "Happで開く"], "Открыть в INCY": ["Open in INCY", "INCYで開く"], "Скопировать сервер": ["Copy server", "サーバーをコピー"], "Без VPN": ["No VPN", "VPNなし"], "Задержка, мс": ["Ping, ms", "遅延 ms"], "Загрузка, Мбит/с": ["Download, Mbps", "下り Mbps"], "Отдача, Мбит/с": ["Upload, Mbps", "上り Mbps"], "Начать тест": ["Start test", "テスト開始"], "Остановить": ["Stop", "停止"], "Назад": ["Back", "戻る"], "Измеряю…": ["Testing…", "測定中…"], "Готово": ["Done", "完了"], "Нет связи с сервером теста. Проверьте интернет или VPN.": ["Cannot reach the test server. Check your internet or VPN.", "テストサーバーに接続できません。回線かVPNを確認してください。"], "Выберите режим, сами включите или выключите VPN и начните тест.": ["Pick a mode, switch your VPN on or off yourself, then start.", "モードを選び、VPNを自分で切り替えてから開始します。"], "Тест идёт через серверы Cloudflare и тратит трафик.": ["The test uses Cloudflare servers and consumes data.", "Cloudflareのサーバーを使い、通信量を消費します。"], "Test WiFi — скорость интернета": ["Test WiFi — internet speed", "Test WiFi — 回線速度"], "Начать тест": ["Start test", "テスト開始"], "Идёт проверка…": ["Testing…", "測定中…"], "Пинг, мс": ["Ping, ms", "Ping (ms)"], "Загрузка": ["Download", "下り"], "Отдача": ["Upload", "上り"], "Тест идёт через серверы Cloudflare и может израсходовать сотни мегабайт трафика. С включённым VPN измеряется скорость через VPN.": ["Uses Cloudflare servers and may use hundreds of MB. With a VPN on, it measures the VPN speed.", "Cloudflareのサーバーを使い、数百MB通信することがあります。VPN接続中はVPN経由の速度を測ります。"], "Не удалось измерить. Проверьте интернет и повторите.": ["Test failed. Check the connection and retry.", "測定できません。接続を確認して再試行してください。"], "Готово": ["Done", "完了"], "Не найден файл music.mp3": ["music.mp3 not found", "music.mp3が見つかりません"], "В каком приложении открыть?":["Which app to open?","どのアプリで開きますか？"], "Warp-ЧС(Bvpn) Cloudflare": ["Warp-ЧС(Bvpn) Cloudflare", "Warp-ЧС(Bvpn) Cloudflare"], "Конфиг AmneziaWG для приложения INCY.": ["AmneziaWG config for the INCY app.", "INCY用のAmneziaWG設定です。"], "1. Обновите INCY до последней версии. 2. Скопируйте конфиг и в INCY обычно нажмите «+» → импорт из буфера. 3. Не помогло — удалите старый профиль и импортируйте снова.": ["1. Update INCY. 2. Copy the config, then in INCY usually tap “+” → import from clipboard. 3. Still failing: delete the old profile and import again.", "1. INCYを最新版にします。2. 設定をコピーし、INCYで通常「+」→クリップボードからインポート。3. だめなら古いプロファイルを削除して再インポートします。"], "Скопировано":["Copied","コピーしました"], "Warp AmneziaWG": ["Warp AmneziaWG", "Warp AmneziaWG"], "Конфиг AmneziaWG: импортируйте в приложение AmneziaWG или AmneziaVPN.": ["AmneziaWG config: import it into AmneziaWG or AmneziaVPN.", "AmneziaWGの設定：AmneziaWGかAmneziaVPNにインポートします。"], "Скачать .conf": ["Download .conf", ".confをダウンロード"], "Bvpn — подписки и быстрое подключение":["Bvpn — subscriptions and quick connect","Bvpn — 購読と簡単接続"], "Открыть в приложении": ["Open in app", "アプリで開く"], "Скопировать ссылку": ["Copy link", "リンクをコピー"], "Скопировать конфиг": ["Copy config", "設定をコピー"], "QR-код": ["QR code", "QRコード"], "Не добавляется?": ["Not working?", "追加できない？"], "Скопировать запасную ссылку": ["Copy backup link", "予備リンクをコピー"], "Наведите камеру телефона или сканер в приложении.": ["Scan with your phone camera or the in-app scanner.", "スマホのカメラかアプリのスキャナーで読み取ってください。"], "Если ничего не открылось, скопируйте ссылку": ["If nothing opened, copy the link", "何も開かなければリンクをコピーしてください"], "1. Скопируйте ссылку и в приложении обычно нажмите «+» → добавить из буфера. 2. Если подписка уже есть, обновите её значком ⟳. 3. Не помогло — удалите и добавьте снова или возьмите запасную.": ["1. Copy the link, then in the app usually tap “+” → add from clipboard. 2. If the subscription exists, refresh it with ⟳. 3. Still failing: delete and add again, or use the backup.", "1. リンクをコピーし、アプリで通常「+」→クリップボードから追加。2. 追加済みなら⟳で更新。3. だめなら削除して再追加するか、予備を使ってください。"], "1. Скопируйте конфиг и в INCY обычно нажмите «+» → импорт из буфера. 2. Не помогло — удалите старый профиль и импортируйте снова или возьмите ссылку Mix.": ["1. Copy the config, then in INCY usually tap “+” → import from clipboard. 2. Still failing: delete the old profile and import again, or use the Mix link.", "1. 設定をコピーし、INCYで通常「+」→クリップボードからインポート。2. だめなら古いプロファイルを削除して再インポートするか、Mixのリンクを使ってください。"], "Нажмите «Открыть в приложении» на нужной карточке или скопируйте ссылку.": ["Tap “Open in app” on a card, or copy the link.", "カードの「アプリで開く」を押すか、リンクをコピーします。"], "Основной вариант: три ссылки, не работает одна — листайте стрелками.": ["Main choice: three links; if one fails, use the arrows.", "基本はこれ。3つのリンクがあり、つながらなければ矢印で切替。"], "Запасной список проекта PizdukVPN — если Mix не подключается.": ["Backup list from the PizdukVPN project, if Mix fails.", "Mixがつながらない時のPizdukVPNの予備リスト。"], "Готовый конфиг для приложения INCY, без подписки по ссылке.": ["Ready-made config for the INCY app, no subscription link.", "INCY用の設定ファイル。購読リンクは不要。"], "Установите приложение из списка ниже.": ["Install an app from the list below.", "下のリストからアプリをインストールします。"], "Android: Happ, INCY, v2rayNG, Hiddify": ["Android: Happ, INCY, v2rayNG, Hiddify", "Android: Happ、INCY、v2rayNG、Hiddify"], "iOS: Happ, INCY, Hiddify, Streisand (не все есть в российском App Store)": ["iOS: Happ, INCY, Hiddify, Streisand (not all are in the Russian App Store)", "iOS: Happ、INCY、Hiddify、Streisand（ロシアのApp Storeにないものもあります）"], "ПК: Happ, INCY, v2rayN, Hiddify": ["PC: Happ, INCY, v2rayN, Hiddify", "PC: Happ、INCY、v2rayN、Hiddify"], "Кнопка сама открывает только Happ или INCY. В других клиентах вставьте скопированное вручную. Для Warp берите INCY.": ["The button opens only Happ or INCY. In other apps paste it yourself. Use INCY for Warp.", "ボタンで開くのはHappかINCYだけです。他のアプリには手動で貼り付けてください。WarpはINCYを使ってください。"], "Шестерёнка: звук и язык. В «Темы» — тема, таймер и подарок.": ["Gear: sound, music and language. “More” holds theme, timer and gift.", "歯車：音・音楽・言語。「その他」にテーマ、タイマー、ギフト。"], "Дополнительно": ["More", "その他"], "Открыть подарок": ["Open the gift", "ギフトを開く"], "Как скачать Happ на Android-устройство?": ["How to get Happ on an Android device?", "AndroidにHappをインストールするには？"], "Установка через официальный APK. Этот способ подходит для всех смартфонов на Android, включая Huawei и Honor без сервисов Google.": ["Installing the official APK. This works on all Android phones, including Huawei and Honor without Google services.", "公式APKからのインストール。Googleサービスのない Huawei や Honor を含む、すべてのAndroidスマートフォンで使えます。"], "Перейдите на официальный источник: откройте официальную страницу Happ и в разделе Android нажмите Download APK.": ["Go to the official source: open the official Happ page and tap Download APK in the Android section.", "公式の配布元へ：Happの公式ページを開き、AndroidのDownload APKを押します。"], "Официальная страница Happ": ["Official Happ page", "Happ公式ページ"], "Скачать Happ.apk (последний релиз)": ["Download Happ.apk (latest release)", "Happ.apkをダウンロード（最新版）"], "Откройте скачанный файл: найдите Happ.apk в папке «Загрузки» через файловый менеджер и нажмите на него.": ["Open the file: find Happ.apk in Downloads with a file manager and tap it.", "ファイルマネージャーで「ダウンロード」内のHapp.apkを見つけてタップします。"], "Разрешите установку. Если система предупредит о неизвестных источниках, разрешите установку только для браузера или файлового менеджера, через который открываете файл. Название пункта меню зависит от модели телефона и версии Android.": ["Allow the installation. If warned about unknown sources, allow it only for the browser or file manager you are using. The menu name depends on the phone and Android version.", "インストールを許可します。提供元不明の警告が出た場合は、ファイルを開くブラウザやファイルマネージャーだけに許可してください。項目名は機種やAndroidのバージョンで異なります。"], "Завершите установку: вернитесь к файлу, нажмите «Установить» и дождитесь окончания. После этого разрешение на неизвестные источники можно снова отключить.": ["Finish: go back to the file, tap Install and wait. You can then turn the unknown sources permission off again.", "ファイルに戻って「インストール」を押し、完了を待ちます。その後、許可はオフに戻せます。"], "Вопрос": ["Question", "質問"], "Как скачать Incy и Happ на iOS (iPhone)?": ["How to get Incy and Happ on iOS (iPhone)?", "iPhoneでIncyとHappを入手するには？"], "Если приложения есть в App Store вашей страны, просто установите их. В российском App Store прежних версий нет, для них нужен аккаунт другого региона.": ["If the apps are in your country’s App Store, just install them. The original versions are not in the Russian App Store; you need an account from another region.", "お住まいの国のApp Storeにあれば、そのままインストールしてください。ロシアのApp Storeには元のアプリがないため、別の地域のアカウントが必要です。"], "Отмените подписки и потратьте остаток на балансе Apple ID.": ["Cancel subscriptions and spend your Apple ID balance.", "サブスクリプションを解約し、Apple IDの残高を使い切ります。"], "Откройте «Настройки» → ваше имя → «Медиаконтент и покупки» → «Просмотреть» → «Страна или регион».": ["Open Settings → your name → Media & Purchases → View Account → Country/Region.", "「設定」→自分の名前→「メディアと購入」→「アカウントを表示」→「国または地域」を開きます。"], "Выберите страну, где вы находитесь или можете оплатить покупки, примите условия и укажите настоящие данные для этого региона.": ["Choose the country you are in or can pay in, accept the terms and enter real details for that region.", "滞在している国、または支払いができる国を選び、規約に同意して、その地域の正しい情報を入力します。"], "В App Store найдите «Happ - Proxy Utility» (разработчик Flyfrog LLC) и «INCY» (разработчик LLC ITDEV) и нажмите «Загрузить».": ["In the App Store find “Happ - Proxy Utility” (by Flyfrog LLC) and “INCY” (by LLC ITDEV) and tap Get.", "App Storeで「Happ - Proxy Utility」（Flyfrog LLC）と「INCY」（LLC ITDEV）を探して入手します。"], "Проверяйте разработчика: есть копии с похожими названиями. Если смените регион обратно, не удаляйте приложения: скачать их снова может не получиться.": ["Check the developer: there are look-alike copies. If you switch the region back, keep the apps installed: you may not be able to download them again.", "開発元を確認してください（よく似た偽アプリがあります）。地域を戻す場合はアプリを削除しないでください。再ダウンロードできないことがあります。"], "ЧС — Ссылка на подписку V3 Mix - от BVPN":["ЧС — V3 Mix subscription link - by BVPN","ЧС — V3 Mix購読リンク - BVPN"], "ЧС — Ссылка на подписку V2 Mix - от BVPN":["ЧС — V2 Mix subscription link - by BVPN","ЧС — V2 Mix購読リンク - BVPN"], "Следующая ссылка":["Next link","次のリンク"], "Предыдущая ссылка":["Previous link","前のリンク"], "Не открылось? Открыть через t.me":["Did not open? Try via t.me","開かない場合は t.me から"], "Для Telegram":["For Telegram","Telegram用"],"Подключить прокси":["Connect proxy","プロキシに接続"], "Как пользоваться": ["How to use", "使い方"], "Установите приложение Happ (для Mix и Pizduk) или INCY (для Warp).": ["Install Happ (for Mix and Pizduk) or INCY (for Warp).", "Happ（Mix・Pizduk用）かINCY（Warp用）をインストールします。"], "Нажмите «Скопировать» на нужной карточке: приложение откроется само.": ["Tap “Copy” on a card: the app will open.", "カードの「コピー」を押すと、アプリが開きます。"], "Если ссылка не добавилась, вставьте её в приложении вручную.": ["If the link was not added, paste it in the app yourself.", "追加されない場合は、アプリに手動で貼り付けてください。"], "Шестерёнка: звук и язык. Слева тема, справа таймер.": ["Gear: sound, music and language. Theme on the left, timer on the right.", "歯車：音・音楽・言語。左はテーマ、右はタイマー。"], "Понятно": ["Got it", "OK"], "Bvpn.Net — Новый год": ["Bvpn.Net — New Year", "Bvpn.Net — 新年"], "Техподдержка в Telegram": ["Telegram support", "Telegramサポート"], "Техподдержка · t.me/NikoSouls": ["Support · t.me/NikoSouls", "サポート · t.me/NikoSouls"], "Поддержка проекта": ["Support the project", "プロジェクトを支援"], "Поддержка · pay.cloudtips.ru": ["Donate · pay.cloudtips.ru", "寄付 · pay.cloudtips.ru"], "Поддержка": ["Donate", "支援する"], "Открыть настройки оптимизации": ["Open settings", "設定を開く"], "Оптимизация": ["Settings", "設定"], "Закрыть": ["Close", "閉じる"], "FPS снега": ["Snow FPS", "雪のFPS"], "Звук кнопок": ["Button sounds", "ボタン音"], "Музыка": ["Music", "音楽"], "Язык": ["Language", "言語"], "Оптимизировать ядро": ["Optimize core", "コアを最適化"], "Ядро оптимизировано": ["Core optimized", "最適化しました"], "Выбирай сервера · Подключайся": ["Pick a server · Connect", "サーバーを選んで接続"], "ЧС — Ссылка на подписку Mix - от BVPN": ["ЧС — Mix subscription link - by BVPN", "ЧС — Mix購読リンク - BVPN"], "ЧС — Ссылка на подписку Pizduk": ["ЧС — Pizduk subscription link", "ЧС — Pizduk購読リンク"], "Скопировать ссылку Mix и открыть Happ": ["Copy the Mix link and open Happ", "Mixのリンクをコピーして Happ を開く"], "Скопировать ссылку Pizduk и открыть Happ": ["Copy the Pizduk link and open Happ", "Pizdukのリンクをコピーして Happ を開く"], "Скопировать INCY-конфиг и открыть INCY": ["Copy the INCY config and open INCY", "INCY設定をコピーして開く"], "Скопировать": ["Copy", "コピー"], "Закрыть подарок": ["Close the gift", "ギフトを閉じる"], "Нажми, чтобы открыть подарок": ["Tap to open the gift", "タップしてギフトを開く"], "Нажми на подарок!": ["Tap the gift!", "ギフトをタップ！"], "Внутри спрятан сюрприз 🎁": ["A surprise is inside 🎁", "中にサプライズがあります 🎁"], "❄ Ты нашёл пасхалку Bvpn! С Новым годом! ❄": ["❄ You found the Bvpn easter egg! Happy New Year! ❄", "❄ Bvpnの隠し要素を発見！あけましておめでとう！ ❄"], "С Новым годом! 🎄": ["Happy New Year! 🎄", "あけましておめでとう！ 🎄"], "Пусть новый год принесёт только хорошие сервера и высокую скорость!": ["May the new year bring only good servers and high speed!", "新年が良いサーバーと高速通信をもたらしますように！"], "Спасибо!": ["Thank you!", "ありがとう！"], "🎁 Пасхалка найдена!": ["🎁 Easter egg found!", "🎁 隠し要素を発見！"], "Ссылка скопирована": ["Link copied", "リンクをコピーしました"], "Ссылка не найдена": ["Link not found", "リンクが見つかりません"], "Скопировано · Открываем Happ": ["Copied · Opening Happ", "コピー完了 · Happを開きます"], "Ссылка скопирована · Открываем Happ": ["Link copied · Opening Happ", "コピー完了 · Happを開きます"], "Скопировано · Открываем INCY": ["Copied · Opening INCY", "コピー完了 · INCYを開きます"], "INCY-конфиг скопирован · Открываем INCY": ["INCY config copied · Opening INCY", "INCY設定をコピー · INCYを開きます"], "Ошибка копирования": ["Copy failed", "コピーに失敗しました"], "Ошибка копирования INCY": ["INCY copy failed", "INCYのコピーに失敗しました"], "INCY-конфиг не найден": ["INCY config not found", "INCY設定がありません"], "Ошибка: INCY-конфиг повреждён": ["Error: INCY config is damaged", "エラー: INCY設定が破損しています"], "Ядро оптимизировано · FPS 30 · Liquid glass off": ["Core optimized · FPS 30 · Liquid glass off", "最適化完了 · FPS 30 · Liquid glass オフ"], "Liquid glass включён": ["Liquid glass on", "Liquid glass オン"], "Liquid glass выключен": ["Liquid glass off", "Liquid glass オフ"], "Звук включён": ["Sound on", "音オン"], "Звук выключен": ["Sound off", "音オフ"], "Музыка включена": ["Music on", "音楽オン"], "Музыка выключена": ["Music off", "音楽オフ"], "Таймер до Нового года": ["New Year countdown", "新年カウントダウン"], "До Нового года": ["Until New Year", "新年まで"], "дней": ["days", "日"], "часов": ["hours", "時間"], "минут": ["minutes", "分"], "секунд": ["seconds", "秒"], "🎉 С Новым годом! 🎉": ["🎉 Happy New Year! 🎉", "🎉 あけましておめでとう！ 🎉"], "Тема": ["Theme", "テーマ"], "Новогодний": ["New Year", "お正月"], "Белый": ["White", "白"], "Чёрный": ["Black", "黒"], "Neo": ["Neo", "Neo"], "Хакерский": ["Hacker", "ハッカー"], "🔊 Нажмите, чтобы включить музыку": ["🔊 Tap to play music", "🔊 タップして音楽を再生"]};
     let lang=get('bvpnLang','ru');
     const originals=new WeakMap();
     function tr(src){
@@ -2849,7 +2849,7 @@ html body[data-theme="hacker"] .cards-stack .glass-card .copy-btn{background:#2c
 #guide ol{padding-left:20px;margin-bottom:18px;display:grid;gap:10px;font-size:.92rem}
 </style>
 <div id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden onpointerdown="event.stopPropagation()"><div>
-<h2 id="guideTitle">Как пользоваться</h2><ol><li>Установите приложение из списка ниже.<br>Android: Happ, INCY, v2rayNG, Hiddify<br>iOS: Happ, INCY, Hiddify, Streisand (не все есть в российском App Store)<br>ПК: Happ, INCY, v2rayN, Hiddify<br><small>Кнопка сама открывает только Happ или INCY. В других клиентах вставьте скопированное вручную. Для Warp берите INCY.</small></li><li>Нажмите «Открыть в приложении» на нужной карточке или скопируйте ссылку.</li><li>Если ссылка не добавилась, вставьте её в приложении вручную.</li><li>Шестерёнка: звук и язык. В «Дополнительно» — тема, таймер и подарок.</li></ol>
+<h2 id="guideTitle">Как пользоваться</h2><ol><li>Установите приложение из списка ниже.<br>Android: Happ, INCY, v2rayNG, Hiddify<br>iOS: Happ, INCY, Hiddify, Streisand (не все есть в российском App Store)<br>ПК: Happ, INCY, v2rayN, Hiddify<br><small>Кнопка сама открывает только Happ или INCY. В других клиентах вставьте скопированное вручную. Для Warp берите INCY.</small></li><li>Нажмите «Открыть в приложении» на нужной карточке или скопируйте ссылку.</li><li>Если ссылка не добавилась, вставьте её в приложении вручную.</li><li>Шестерёнка: звук и язык. В «Темы» — тема, таймер и подарок.</li></ol>
 <button type="button" class="pick tap-target" id="guideOk">Понятно</button>
 </div></div>
 <script>
@@ -2886,7 +2886,7 @@ body #more #nyPanel,body.settings-open #more #nyPanel{position:static;display:bl
         card.querySelector('.ch-label').after(p);
     });
     const d=document.createElement('details');d.className='panel-section';d.id='more';
-    d.innerHTML='<summary class="pick">Дополнительно</summary>';
+    d.innerHTML='<summary class="pick">Темы</summary>';
     document.querySelector('.settings-overlay .core-btn').before(d);
     d.append(document.getElementById('themeList'),document.getElementById('nyPanel'));
     const add=(text,fn)=>{const b=document.createElement('button');b.type='button';b.className='pick';b.textContent=text;b.onclick=fn;d.append(b);};
@@ -3885,5 +3885,366 @@ html body.no-liquid-glass #tgsrv>div,html body.no-liquid-glass #wifi .wg,html bo
 html body.no-liquid-glass[data-theme="white"] #dock{background:#e4e8f1}
 html body.no-liquid-glass[data-theme="white"] #dock button[aria-current="page"]{background:#fff}
 </style>
+<style>
+html body:not(.no-liquid-glass) #chooser{background:radial-gradient(circle at 20% 28%,#4fc3ff55,transparent 45%),radial-gradient(circle at 82% 74%,#ff4fd84d,transparent 45%),#040a16e6}
+html body:not(.no-liquid-glass) #chooser>div{position:relative;isolation:isolate;border:0;border-radius:34px;background:linear-gradient(135deg,#ffffff30,var(--gt,#ff33551f) 35%,#ffffff0f 70%,#ffffff1f);box-shadow:inset 1px 1px 1px #ffffffcc,inset -1px -1px 1px #ffffff66,inset 0 0 20px #ffffff14,0 14px 36px #0008;touch-action:none;user-select:none;-webkit-user-select:none}
+html body:not(.no-liquid-glass) #chooser>div button{position:relative;z-index:1;border:0;border-radius:999px;background:#ffffff14;color:#fff;box-shadow:inset 1px 1px 1px #ffffff77,inset -1px -1px 1px #ffffff44;scale:var(--m,1);transition:scale .3s cubic-bezier(.2,1.8,.4,1);-webkit-tap-highlight-color:transparent}
+html body:not(.no-liquid-glass) #chooser button>*{pointer-events:none}
+.cdrop{position:absolute;z-index:2;left:20px;right:20px;top:0;height:var(--h,56px);border-radius:999px;pointer-events:none;background:#ffffff1a;box-shadow:inset 1px 1px 2px #ffffffe0,inset -1px -1px 2px #ffffffa0,inset 10px 0 14px -8px #6fd8ff,inset -10px 0 14px -8px #ff7ad9,0 6px 18px #0006;transform:translateY(var(--y,0px)) scale(var(--sx,1),var(--sy,1));transition:transform .45s cubic-bezier(.25,1.45,.4,1),height .3s}
+#chooser .drag .cdrop{transition:transform .08s linear}
+body.no-liquid-glass .cdrop{display:none}
+body.no-liquid-glass #chooser>div button{border:0;background:#1f2942}
+@media(prefers-reduced-motion:reduce){.cdrop{transition:none}}
+</style>
+<script>
+(function(){
+    const box=document.getElementById('chooser'), panel=box.firstElementChild;
+    const btns=[...panel.querySelectorAll('button')];
+    const drop=document.createElement('i');drop.className='cdrop';drop.setAttribute('aria-hidden','true');panel.appendChild(drop);
+    let down=false, startY=0, moved=false, busy=false, over=btns[0];
+    const glass=()=>!document.body.classList.contains('no-liquid-glass');
+    const size=(x,y)=>{drop.style.setProperty('--sx',x);drop.style.setProperty('--sy',y);};
+    const zoom=b=>btns.forEach(a=>a===b&&glass()?a.style.setProperty('--m',1.09):a.style.removeProperty('--m'));
+    const put=(y,h)=>{drop.style.setProperty('--y',y+'px');drop.style.setProperty('--h',h+'px');};
+    const rest=b=>{over=b;put(b.offsetTop,b.offsetHeight);};
+    const local=e=>e.clientY-panel.getBoundingClientRect().top;
+    const near=e=>btns.reduce((a,b)=>Math.abs(local(e)-b.offsetTop-b.offsetHeight/2)<Math.abs(local(e)-a.offsetTop-a.offsetHeight/2)?b:a);
+    new MutationObserver(()=>{if(!box.hidden){busy=false;size(1,1);zoom(null);rest(btns[0]);}}).observe(box,{attributes:true,attributeFilter:['hidden']});
+    panel.addEventListener('pointerdown',e=>{
+        if(busy)return;down=true;moved=false;startY=e.clientY;panel.setPointerCapture(e.pointerId);
+        if(e.target.closest('button')){rest(e.target.closest('button'));size(1.05,1.18);zoom(over);}
+    });
+    panel.addEventListener('pointermove',e=>{
+        if(!down||!moved&&Math.abs(e.clientY-startY)<8)return;
+        moved=true;panel.classList.add('drag');size(1.05,1.15);
+        const y=Math.min(btns[btns.length-1].offsetTop,Math.max(btns[0].offsetTop,local(e)-drop.offsetHeight/2));
+        over=near(e);put(y,over.offsetHeight);zoom(over);
+    });
+    function end(e,cancel){
+        if(!down)return;down=false;panel.classList.remove('drag');
+        const r=panel.getBoundingClientRect(), inside=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;
+        const hit=moved?near(e):btns.find(b=>local(e)>=b.offsetTop&&local(e)<=b.offsetTop+b.offsetHeight);
+        size(1,1);
+        if(cancel||!inside||!hit){zoom(null);return;}
+        rest(hit);zoom(hit);busy=true;
+        // даём капле долететь, потом открываем приложение
+        setTimeout(()=>{busy=false;zoom(null);hit.click();},glass()?260:0);
+    }
+    panel.addEventListener('pointerup',e=>end(e));
+    panel.addEventListener('pointercancel',e=>end(e,true));
+    ['touchstart','touchend'].forEach(n=>box.addEventListener(n,e=>e.stopPropagation(),{passive:true}));
+})();
+</script>
+<script>
+// после касания браузер сам присылает ещё один click: пропускаем только клик от капли и с клавиатуры
+document.querySelectorAll('.cards-stack .pager, #chooser > div').forEach(el=>{
+    el.addEventListener('click',e=>{if(e.isTrusted&&e.detail!==0){e.stopPropagation();e.preventDefault();}},true);
+});
+</script>
+<style>
+/* капля: в покое плотная, в движении прозрачная увеличенная линза */
+html body:not(.no-liquid-glass) #dock #drop,html body:not(.no-liquid-glass) #wifi .modes .mdrop,html body:not(.no-liquid-glass) .pager .adrop,html body:not(.no-liquid-glass) #chooser .cdrop{background:#ffffff38;box-shadow:inset 0 0 0 1px #ffffff22;transition:transform .45s cubic-bezier(.25,1.45,.4,1),height .3s,background-color .28s,box-shadow .28s}
+html body:not(.no-liquid-glass) #dock #drop.lens,html body:not(.no-liquid-glass) #wifi .modes .mdrop.lens,html body:not(.no-liquid-glass) .pager .adrop.lens,html body:not(.no-liquid-glass) #chooser .cdrop.lens{background:#ffffff05;box-shadow:inset 1px 2px 2px #fffffff0,inset -1px -2px 2px #ffffffb0,inset 0 0 0 1px #ffffff55,inset 12px 0 14px -10px #6fd8ff,inset -12px 0 14px -10px #ff7ad9,0 8px 22px #0007}
+/* переключатели */
+html body:not(.no-liquid-glass) .switch{position:relative;width:64px;height:30px;overflow:visible}
+html body:not(.no-liquid-glass) .switch .slider{position:absolute;inset:0;border-radius:99px;border:0;background:#6b6f7c;box-shadow:none;overflow:visible;transition:background-color .35s}
+html body:not(.no-liquid-glass) .switch input:checked+.slider{background:#34c759}
+html body:not(.no-liquid-glass) .switch .slider::before{content:"";position:absolute;left:2px;top:2px;bottom:auto;width:38px;height:26px;border-radius:99px;background:#fff;box-shadow:0 2px 6px #0005;transform:translateX(0);transition:transform .42s cubic-bezier(.3,1.35,.4,1),scale .3s cubic-bezier(.2,1.7,.4,1),background-color .25s,box-shadow .25s}
+html body:not(.no-liquid-glass) .switch input:checked+.slider::before{transform:translateX(22px)}
+html body:not(.no-liquid-glass) .switch.lens .slider::before,html body:not(.no-liquid-glass) .switch:active .slider::before{scale:1.35 1.45;background:#ffffff0d;box-shadow:inset 1px 2px 2px #fff,inset -1px -2px 2px #ffffffaa,inset 0 0 0 1px #00000022,0 4px 14px #0005}
+@media(prefers-reduced-motion:reduce){html body:not(.no-liquid-glass) .switch .slider::before{transition:none}}
+</style>
+<script>
+(function(){
+    // капля становится линзой, пока раздута, и ещё мгновение после
+    document.querySelectorAll('#drop,.mdrop,.adrop,.cdrop').forEach(drop=>{
+        let t=0;
+        new MutationObserver(()=>{
+            const big=parseFloat(drop.style.getPropertyValue('--sx')||1)>1.01;
+            clearTimeout(t);
+            if(big){if(!drop.classList.contains('lens'))drop.classList.add('lens');}
+            else t=setTimeout(()=>drop.classList.remove('lens'),180);
+        }).observe(drop,{attributes:true,attributeFilter:['style']});
+    });
+    document.querySelectorAll('.switch').forEach(sw=>{
+        let t=0;
+        const off=(ms)=>{clearTimeout(t);t=setTimeout(()=>sw.classList.remove('lens'),ms);};
+        sw.addEventListener('pointerdown',()=>{clearTimeout(t);sw.classList.add('lens');});
+        sw.addEventListener('pointerup',()=>off(380));
+        sw.addEventListener('pointercancel',()=>off(0));
+        sw.querySelector('input').addEventListener('change',()=>{sw.classList.add('lens');off(380);});
+    });
+})();
+</script>
+<style>
+/* окно выбора приложения: текст страницы больше не просвечивает */
+html body:not(.no-liquid-glass) #chooser{background:radial-gradient(circle at 20% 28%,#4fc3ff33,transparent 45%),radial-gradient(circle at 82% 74%,#ff4fd830,transparent 45%),#040a16f7}
+html body:not(.no-liquid-glass) #chooser>div{background-color:#141b33}
+/* капля для тем и языков */
+html body:not(.no-liquid-glass) #themeList,html body:not(.no-liquid-glass) #langList{position:relative!important;user-select:none;-webkit-user-select:none}
+html body:not(.no-liquid-glass) #themeList button.pick,html body:not(.no-liquid-glass) #langList button.pick{position:relative;z-index:1;border-radius:999px;border:0;background:#ffffff12;color:#fff;box-shadow:inset 0 0 0 1px #ffffff33;scale:var(--m,1);transition:scale .3s cubic-bezier(.2,1.8,.4,1),color .25s;touch-action:pan-y}
+html body:not(.no-liquid-glass) #themeList button.pick[aria-pressed="true"],html body:not(.no-liquid-glass) #langList button.pick[aria-pressed="true"]{background:#ffffff12;color:#ffd36b;touch-action:none}
+.sdrop{position:absolute;z-index:2;left:0;right:0;top:0;height:var(--h,40px);border-radius:999px;pointer-events:none;background:#ffffff30;transform:translateY(var(--y,0px)) scale(var(--sx,1),var(--sy,1));transition:transform .45s cubic-bezier(.25,1.45,.4,1),background-color .28s,box-shadow .28s}
+.sdrop.lens{background:#ffffff08;box-shadow:inset 1px 2px 2px #fffffff0,inset -1px -2px 2px #ffffffb0,inset 12px 0 14px -10px #6fd8ff,inset -12px 0 14px -10px #ff7ad9,0 8px 22px #0007}
+.drag>.sdrop{transition:transform .08s linear}
+body.no-liquid-glass .sdrop{display:none}
+@media(prefers-reduced-motion:reduce){.sdrop{transition:none}}
+</style>
+<script>
+(function(){
+    ['themeList','langList'].forEach(id=>{
+        const list=document.getElementById(id), btns=[...list.querySelectorAll('button')];
+        // отступы внутри списка считаются от него самого
+        const drop=document.createElement('i');drop.className='sdrop';drop.setAttribute('aria-hidden','true');list.appendChild(drop);
+        let down=false, moved=false, startY=0, timer=0;
+        const chosen=()=>btns.find(b=>b.getAttribute('aria-pressed')==='true')||btns[0];
+        const zoom=b=>btns.forEach(a=>a===b?a.style.setProperty('--m',1.07):a.style.removeProperty('--m'));
+        const lens=on=>{drop.classList.toggle('lens',on);drop.style.setProperty('--sx',on?1.04:1);drop.style.setProperty('--sy',on?1.22:1);};
+        const put=b=>{if(!b.offsetHeight)return;drop.style.setProperty('--y',(b.offsetTop-drop.offsetTop)+'px');drop.style.setProperty('--h',b.offsetHeight+'px');};
+        function fly(b){put(b);lens(true);zoom(b);clearTimeout(timer);timer=setTimeout(()=>{lens(false);zoom(null);},320);}
+        const local=e=>e.clientY-list.getBoundingClientRect().top;
+        const near=e=>btns.reduce((a,b)=>Math.abs(local(e)-b.offsetTop-b.offsetHeight/2)<Math.abs(local(e)-a.offsetTop-a.offsetHeight/2)?b:a);
+        new MutationObserver(()=>fly(chosen())).observe(list,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+        new ResizeObserver(()=>put(chosen())).observe(list);
+        // тянуть начинаем с выбранной строки, остальные прокручивают настройки как обычно
+        list.addEventListener('pointerdown',e=>{
+            if(e.target.closest('button')!==chosen())return;
+            down=true;moved=false;startY=e.clientY;list.setPointerCapture(e.pointerId);lens(true);zoom(chosen());
+        });
+        list.addEventListener('pointermove',e=>{
+            if(!down||!moved&&Math.abs(e.clientY-startY)<8)return;
+            moved=true;list.classList.add('drag');
+            const first=btns[0].offsetTop, last=btns[btns.length-1].offsetTop;
+            drop.style.setProperty('--y',(Math.min(last,Math.max(first,local(e)-drop.offsetHeight/2))-drop.offsetTop)+'px');
+            zoom(near(e));
+        });
+        function end(e,cancel){
+            if(!down)return;down=false;list.classList.remove('drag');
+            const b=moved&&!cancel?near(e):chosen();
+            lens(false);zoom(null);
+            if(b!==chosen())b.click();else put(chosen());
+        }
+        list.addEventListener('pointerup',e=>end(e));
+        list.addEventListener('pointercancel',e=>end(e,true));
+        ['touchstart','touchend'].forEach(n=>list.addEventListener(n,e=>e.stopPropagation(),{passive:true}));
+    });
+})();
+</script>
+<style>html body #more #themeList#themeList{top:auto;left:auto}#themeList>.sdrop{left:8px;right:8px}</style>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;pointer-events:none">
+<filter id="liquid-refraction" x="-10%" y="-10%" width="120%" height="120%">
+<feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="4" result="noise"/>
+<feGaussianBlur in="noise" stdDeviation="2.5" result="smoothMap"/>
+<feDisplacementMap in="SourceGraphic" in2="smoothMap" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+</filter></svg>
+<style>
+/* преломление по LiquidXyu.html: только на нижней панели и блоке результата теста */
+html.refract body:not(.no-liquid-glass) #dock{background:linear-gradient(160deg,#ffffff33,#1b244080 45%,#10182e8c)}
+html.refract body:not(.no-liquid-glass) #dock,html.refract body:not(.no-liquid-glass) #wifi .wg{-webkit-backdrop-filter:url(#liquid-refraction) blur(3px) saturate(150%)!important;backdrop-filter:url(#liquid-refraction) blur(3px) saturate(150%)!important}
+html.refract body:not(.no-liquid-glass)[data-theme="white"] #dock{background:linear-gradient(160deg,#ffffffcc,#e6ecf799)}
+/* при прокрутке фильтр выключается, чтобы не лагало */
+html.refract.scrolling body:not(.no-liquid-glass) #dock{-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important}
+@media(prefers-reduced-transparency:reduce){html.refract body:not(.no-liquid-glass) #dock{background:#181c2af0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+</style>
+<script>
+(function(){
+    // url() в backdrop-filter рисуют только браузеры на Chromium, остальным оставляем обычное стекло
+    const root=document.documentElement;
+    if(window.chrome||/Chrome\//.test(navigator.userAgent))root.classList.add('refract');
+    let t=0;
+    addEventListener('scroll',()=>{root.classList.add('scrolling');clearTimeout(t);t=setTimeout(()=>root.classList.remove('scrolling'),180);},{passive:true});
+})();
+</script>
+<style>
+/* вкладка «Темы» из стекла */
+html body:not(.no-liquid-glass) .settings-overlay #more{border:0;border-radius:30px;background:linear-gradient(135deg,#ffffff2b,var(--gt,#ff33551f) 40%,#ffffff0a 70%,#ffffff1c);box-shadow:inset 1px 1px 1px #ffffffcc,inset -1px -1px 1px #ffffff66,inset 0 0 22px #ffffff1f,0 10px 26px #0005}
+html body:not(.no-liquid-glass) .settings-overlay #more .pick{border:0;border-radius:999px;box-shadow:inset 1px 1px 1px #ffffff88,inset -1px -1px 1px #ffffff44;background:#ffffff14;color:#fff}
+html body:not(.no-liquid-glass) .settings-overlay #more #themeList{border:0;background:#0000002e;border-radius:28px}
+html body:not(.no-liquid-glass) .settings-overlay #more #themeList .pick[aria-pressed="true"]{color:#ffd36b}
+html body:not(.no-liquid-glass) #more #nyPanel{background:#00000040;border:0;border-radius:24px}
+/* светлая фаска по краю: видна в любом браузере */
+html body:not(.no-liquid-glass) .cards-stack .glass-card .lg-shine,html body:not(.no-liquid-glass) #dock{box-shadow:inset 3px 3px 8px -3px #ffffffaa,inset -3px -3px 8px -3px #ffffff77,inset 0 0 16px #ffffff1a}
+</style>
+<script>
+// изгиб у края: для каждого блока строится карта смещения по его размеру (браузеры на Chromium)
+(function(){
+    const root=document.documentElement;
+    if(!root.classList.contains('refract'))return;
+    const NS='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(NS,'svg');svg.style.cssText='position:absolute;width:0;height:0';document.body.appendChild(svg);
+    function map(w,h,r){
+        const c=document.createElement('canvas');c.width=w;c.height=h;
+        const ctx=c.getContext('2d'), img=ctx.createImageData(w,h), band=Math.min(26,h/2.4);
+        for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+            // расстояние до края скруглённого прямоугольника и направление наружу
+            const px=x-w/2, py=y-h/2, qx=Math.abs(px)-(w/2-r), qy=Math.abs(py)-(h/2-r);
+            let d,nx=0,ny=0;
+            if(qx>0&&qy>0){const l=Math.hypot(qx,qy);d=r-l;nx=qx/l;ny=qy/l;}
+            else if(qx>qy){d=r-qx;nx=1;}else{d=r-qy;ny=1;}
+            const k=Math.pow(Math.max(0,1-Math.max(0,d)/band),2), i=(y*w+x)*4;
+            img.data[i]=128-Math.sign(px)*nx*k*127;img.data[i+1]=128-Math.sign(py)*ny*k*127;img.data[i+2]=128;img.data[i+3]=255;
+        }
+        ctx.putImageData(img,0,0);return c.toDataURL();
+    }
+    let n=0;
+    const style=document.createElement('style');document.head.appendChild(style);
+    const make=(el)=>{
+        const id='bend'+(++n), f=document.createElementNS(NS,'filter'), im=document.createElementNS(NS,'feImage'), dm=document.createElementNS(NS,'feDisplacementMap');
+        f.id=id;f.setAttribute('color-interpolation-filters','sRGB');f.setAttribute('filterUnits','userSpaceOnUse');
+        im.setAttribute('result','m');im.setAttribute('preserveAspectRatio','none');
+        for(const [k,v] of [['in','SourceGraphic'],['in2','m'],['scale','44'],['xChannelSelector','R'],['yChannelSelector','G']])dm.setAttribute(k,v);
+        f.append(im,dm);svg.appendChild(f);
+        el.dataset.bend=id;
+        let last='';
+        new ResizeObserver(()=>{
+            const w=Math.round(el.offsetWidth), h=Math.round(el.offsetHeight);
+            if(!w||!h||w+'x'+h===last)return;last=w+'x'+h;
+            const r=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,h/2,w/2);
+            [f,im].forEach(x=>{x.setAttribute('x',0);x.setAttribute('y',0);x.setAttribute('width',w);x.setAttribute('height',h);});
+            im.setAttribute('href',map(w,h,r));
+        }).observe(el);
+        const sel='html.refract:not(.scrolling) body:not(.no-liquid-glass) [data-bend="'+id+'"][data-bend]';
+        style.textContent+=sel+sel.replace(/^html/,',html')+'{-webkit-backdrop-filter:url(#'+id+') saturate(160%) brightness(1.08)!important;backdrop-filter:url(#'+id+') saturate(160%) brightness(1.08)!important}';
+    };
+    ['.cards-stack .glass-card','#dock','#wifi .wg','#more'].forEach(q=>document.querySelectorAll(q).forEach(make));
+    // правила выше должны быть сильнее прежних
+    style.textContent=style.textContent.replace(/html\.refract:not\(\.scrolling\) body/g,'html.refract.refract:not(.scrolling) body:not(#_):not(#__)');
+})();
+</script>
+<style>html.refract body:not(.no-liquid-glass):not([data-theme="white"]) #dock#dock{background:linear-gradient(160deg,#ffffff2e,#141c36c2 45%,#0c1328cc)}</style>
+<style>
+/* аналог GlassEffectContainer: капсула, отступы 14/10, интервал 12, отклик на касание */
+html body #dock#dock{padding:10px 14px;column-gap:12px;transition:transform .4s cubic-bezier(.2,1.8,.4,1)}
+html body #dock #drop{top:6px;bottom:6px;left:8px;width:calc((100% - 16px)/3)}
+html body #dock#dock.press{transform:translateX(-50%) scale(1.04)}
+html body:not(.no-liquid-glass) #dock::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(110px circle at var(--tx,50%) 50%,#ffffff40,transparent 70%);opacity:0;transition:opacity .3s}
+html body:not(.no-liquid-glass) #dock.press::after{opacity:1}
+/* настройки из стекла */
+html body:not(.no-liquid-glass) .settings-overlay .modal-panel{border:0;background:linear-gradient(150deg,#ffffff24,var(--gt,#ff33551f) 30%,#ffffff05 65%,#ffffff17),#10172ced;box-shadow:inset 1px 1px 1px #ffffffaa,inset -1px -1px 1px #ffffff55,inset 0 0 30px #ffffff14,0 0 40px #0009}
+html body:not(.no-liquid-glass) .settings-overlay .modal-panel .panel-section:not(#more){border:0;border-radius:28px;background:#ffffff0f;box-shadow:inset 1px 1px 1px #ffffff77,inset -1px -1px 1px #ffffff33}
+html body:not(.no-liquid-glass) #langBtn,html body:not(.no-liquid-glass) .settings-overlay .core-btn{border:0;border-radius:999px;box-shadow:inset 1px 1px 1px #ffffff99,inset -1px -1px 1px #ffffff55}
+html body:not(.no-liquid-glass) #langBtn{background:#ffffff14}
+.gdrop{position:absolute;left:0;top:0;width:var(--w,0px);height:var(--h,0px);z-index:3;border-radius:999px;pointer-events:none;opacity:0;transform:translate(var(--x,0px),var(--y,0px)) scale(var(--sx,1),var(--sy,1));transition:transform .45s cubic-bezier(.25,1.4,.4,1),width .35s,height .35s,opacity .3s;background:#ffffff0a;box-shadow:inset 1px 2px 2px #fffffff0,inset -1px -2px 2px #ffffffb0,inset 12px 0 14px -10px #6fd8ff,inset -12px 0 14px -10px #ff7ad9,0 8px 22px #0006}
+.gdrop.on{opacity:1}
+body.no-liquid-glass .gdrop{display:none}
+@media(prefers-reduced-motion:reduce){.gdrop,#dock#dock{transition:none}}
+</style>
+<script>
+(function(){
+    const dock=document.getElementById('dock'), tabs=dock.querySelectorAll('button');
+    // залитые значки, как systemImage .fill
+    const fill=['M3 11.5L12 3.5l9 8V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z','M12 4a10 10 0 00-8.6 15h17.2A10 10 0 0012 4zm4.6 4.8l-3.4 6a1.8 1.8 0 11-1.6-1z'];
+    fill.forEach((d,i)=>{const v=tabs[i].querySelector('svg');if(!v)return;v.setAttribute('fill','currentColor');v.setAttribute('stroke','none');v.querySelector('path').setAttribute('d',d);v.querySelector('path').setAttribute('fill-rule','evenodd');});
+    const touch=e=>{const r=dock.getBoundingClientRect();dock.style.setProperty('--tx',(e.clientX-r.left)+'px');};
+    dock.addEventListener('pointerdown',e=>{dock.classList.add('press');touch(e);});
+    dock.addEventListener('pointermove',touch,{passive:true});
+    ['pointerup','pointercancel'].forEach(n=>dock.addEventListener(n,()=>dock.classList.remove('press')));
+
+    // капля в настройках перетекает к тому, чего вы касаетесь
+    const panel=document.querySelector('.settings-overlay .modal-panel');
+    const drop=document.createElement('i');drop.className='gdrop';drop.setAttribute('aria-hidden','true');panel.appendChild(drop);
+    const Q='#langBtn,#more>summary,#more>button,.core-btn,.panel-close';
+    let down=false, timer=0;
+    const set=(k,v)=>drop.style.setProperty(k,v);
+    function go(el){
+        const a=el.getBoundingClientRect(), b=panel.getBoundingClientRect();
+        set('--x',(a.left-b.left-panel.clientLeft+panel.scrollLeft)+'px');set('--y',(a.top-b.top-panel.clientTop+panel.scrollTop)+'px');
+        set('--w',a.width+'px');set('--h',a.height+'px');set('--sx',1.04);set('--sy',1.16);
+        drop.classList.add('on');clearTimeout(timer);
+    }
+    function rest(){down=false;set('--sx',1);set('--sy',1);clearTimeout(timer);timer=setTimeout(()=>drop.classList.remove('on'),650);}
+    panel.addEventListener('pointerdown',e=>{const el=e.target.closest(Q);if(el){down=true;go(el);}});
+    panel.addEventListener('pointermove',e=>{if(!down)return;const el=document.elementFromPoint(e.clientX,e.clientY);const hit=el&&el.closest(Q);if(hit)go(hit);},{passive:true});
+    ['pointerup','pointercancel'].forEach(n=>panel.addEventListener(n,rest));
+    panel.addEventListener('scroll',()=>drop.classList.remove('on'),{passive:true});
+})();
+</script>
+<style>
+#tgsrv>div{position:relative}
+#tgsrv>div>.gdrop{z-index:3}
+</style>
+<script>
+(function(){
+    // капля в окне Telegram идёт за пальцем по кнопкам
+    const panel=document.querySelector('#tgsrv>div');
+    const drop=document.createElement('i');drop.className='gdrop';drop.setAttribute('aria-hidden','true');panel.appendChild(drop);
+    const set=(k,v)=>drop.style.setProperty(k,v);
+    let down=false, timer=0;
+    function go(el){
+        const a=el.getBoundingClientRect(), b=panel.getBoundingClientRect();
+        set('--x',(a.left-b.left-panel.clientLeft)+'px');set('--y',(a.top-b.top-panel.clientTop+panel.scrollTop)+'px');
+        set('--w',a.width+'px');set('--h',a.height+'px');set('--sx',1.04);set('--sy',1.16);
+        clearTimeout(timer);drop.classList.add('on');
+    }
+    function rest(){down=false;set('--sx',1);set('--sy',1);clearTimeout(timer);timer=setTimeout(()=>drop.classList.remove('on'),650);}
+    panel.addEventListener('pointerdown',e=>{const el=e.target.closest('button');if(el){down=true;go(el);}});
+    panel.addEventListener('pointermove',e=>{if(!down)return;const el=document.elementFromPoint(e.clientX,e.clientY);const hit=el&&el.closest('button');if(hit&&panel.contains(hit))go(hit);},{passive:true});
+    ['pointerup','pointercancel'].forEach(n=>panel.addEventListener(n,rest));
+
+    // нажатие как в iOS 26: кнопка вырастает и светлеет, отпущенная пружинит
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate)return;
+    let el=null, grow=null;
+    addEventListener('pointerdown',e=>{
+        const b=e.target.closest&&e.target.closest('button,summary');
+        if(!b||b.disabled||b.closest('#dock,.modes,.pager'))return;
+        el=b;
+        grow=b.animate([{scale:'1',filter:'brightness(1)'},{scale:b.offsetWidth>200?'1.04':'1.1',filter:'brightness(1.3)'}],{duration:170,easing:'cubic-bezier(.2,.9,.3,1)',fill:'forwards'});
+    },{capture:true,passive:true});
+    function release(cancel){
+        if(!el)return;
+        const big=el.offsetWidth>200?1.04:1.1;
+        grow.cancel();
+        if(!cancel)el.animate([{scale:String(big),filter:'brightness(1.3)'},{scale:'.95',offset:.35},{scale:'1.025',offset:.65},{scale:'1',filter:'brightness(1)'}],{duration:480,easing:'ease-out'});
+        el=null;
+    }
+    addEventListener('pointerup',()=>release(false),{capture:true,passive:true});
+    addEventListener('pointercancel',()=>release(true),{capture:true,passive:true});
+})();
+</script>
+<style>
+html body:not(.no-liquid-glass) #tgsrv>div button{touch-action:none;-webkit-user-select:none;user-select:none}
+#tgsrv button>*{pointer-events:none}
+/* радужный слой поверх капли: окрашивает светлый текст и значки, тёмный фон почти не меняет */
+.iris{position:absolute;z-index:4;margin:0;padding:0;border-radius:999px;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(110deg,#ff9ad5,#ffe38f,#a6ffca,#93ddff,#cbb0ff,#ff9ad5) var(--iris,0%) 50%/220% 100% repeat}
+body.no-liquid-glass .iris,body.covered #dock .iris{display:none}
+</style>
+<script>
+(function(){
+    // в окне Telegram каплю можно перетащить: срабатывает кнопка, над которой отпустили
+    const panel=document.querySelector('#tgsrv>div');
+    let down=false;
+    const under=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const b=el&&el.closest('button');return b&&panel.contains(b)?b:null;};
+    panel.addEventListener('pointerdown',e=>{if(e.target.closest('button')&&!document.body.classList.contains('no-liquid-glass')){down=true;panel.setPointerCapture(e.pointerId);}});
+    panel.addEventListener('pointerup',e=>{if(!down)return;down=false;const b=under(e);if(b)b.click();});
+    panel.addEventListener('pointercancel',()=>down=false);
+    panel.addEventListener('click',e=>{if(e.isTrusted&&e.detail!==0&&!document.body.classList.contains('no-liquid-glass')){e.stopPropagation();e.preventDefault();}},true);
+
+    // перелив следует за каплей и меняется, когда экран прокручивают или наклоняют
+    const list=[...document.querySelectorAll('#drop,.mdrop,.adrop,.cdrop,.sdrop,.gdrop')].map(drop=>{
+        const iris=document.createElement('i');iris.className='iris';iris.setAttribute('aria-hidden','true');
+        drop.parentElement.appendChild(iris);return {drop,iris};
+    });
+    let until=0, running=false, shift=0;
+    function frame(){
+        for(const {drop,iris} of list){
+            const host=drop.parentElement, r=drop.getBoundingClientRect();
+            if(!r.width){iris.style.width='0px';continue;}
+            const h=host.getBoundingClientRect();
+            iris.style.cssText='left:'+(r.left-h.left-host.clientLeft+host.scrollLeft)+'px;top:'+(r.top-h.top-host.clientTop+host.scrollTop)+'px;width:'+r.width+'px;height:'+r.height+'px;opacity:'+getComputedStyle(drop).opacity+';--iris:'+shift+'%';
+        }
+        running=performance.now()<until;
+        if(running)requestAnimationFrame(frame);
+    }
+    function wake(){until=performance.now()+900;if(!running){running=true;requestAnimationFrame(frame);}}
+    let lastY=scrollY, lastG=null;
+    addEventListener('scroll',()=>{shift=(shift+(scrollY-lastY)*.6)%2200;lastY=scrollY;wake();},{passive:true,capture:true});
+    addEventListener('deviceorientation',e=>{if(e.gamma===null)return;if(lastG!==null&&Math.abs(e.gamma-lastG)>.8){shift=(shift+(e.gamma-lastG)*6)%2200;wake();}if(lastG===null||Math.abs(e.gamma-lastG)>.8)lastG=e.gamma;},{passive:true});
+    ['pointerdown','pointerup','pointermove','click','resize','transitionend'].forEach(n=>addEventListener(n,e=>{if(n==='pointermove'&&!e.buttons)return;if(n==='pointermove')shift=(shift+2)%2200;wake();},{passive:true,capture:true}));
+    const mo=new MutationObserver(wake);
+    list.forEach(x=>mo.observe(x.drop,{attributes:true,attributeFilter:['style','class']}));
+    mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+    wake();
+})();
+</script>
 </body>
 </html>
